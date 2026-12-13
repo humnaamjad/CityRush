@@ -1,0 +1,4940 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.4 2390de5a",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-12T14:24:35Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+    {
+      "type": "node",
+      "id": 211325636,
+      "lat": 33.7383666,
+      "lon": 73.0570403,
+      "tags": {
+        "addr:city": "Islamabad",
+        "addr:street": "Damn-i-koh Road",
+        "amenity": "restaurant",
+        "cuisine": "burger;tea;coffee_shop;asian;pakistani;continental;chinese",
+        "is_in": "Islamabad",
+        "name": "The Dome",
+        "opening_hours": "Mo-Su 12:00-22:00",
+        "outdoor_seating": "yes",
+        "phone": "+92 332 9636636",
+        "tourism": "viewpoint",
+        "website": "https://thedome.pk/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 254975704,
+      "lat": 33.7259475,
+      "lon": 73.0576782,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Street 3",
+        "amenity": "cafe",
+        "name": "The Hot Spot"
+      }
+    },
+    {
+      "type": "node",
+      "id": 254975815,
+      "lat": 33.7259527,
+      "lon": 73.0578027,
+      "tags": {
+        "amenity": "cafe",
+        "is_in": "Gol Market, F-7/3, Islamabad",
+        "name": "The Gelato Affair"
+      }
+    },
+    {
+      "type": "node",
+      "id": 254975882,
+      "lat": 33.7260597,
+      "lon": 73.05794,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Street 6",
+        "amenity": "cafe",
+        "brand": "گلوریا جینز",
+        "brand:ar": "قلوريا جينز",
+        "brand:ur": "گلوریا جینز",
+        "brand:website": "https://gloriajeanscoffees.com.pk",
+        "brand:wikidata": "Q2666365",
+        "brand:wikipedia": "ar:قلوريا جينز كافيه",
+        "brand:wikipedia:ar": "قلوريا جينز كافيه",
+        "cuisine": "coffee_shop",
+        "name": "گلوریا جینز",
+        "name:ar": "قلوريا جينز",
+        "name:en": "Gloria Jean's",
+        "name:ur": "گلوریا جینز",
+        "official_name": "گلوریا جینز کافیز",
+        "official_name:ar": "قلوريا جينز كافيه",
+        "official_name:ur": "گلوریا جینز کافیز",
+        "shop": "coffee"
+      }
+    },
+    {
+      "type": "node",
+      "id": 254976251,
+      "lat": 33.7263387,
+      "lon": 73.0577749,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Street 4",
+        "amenity": "restaurant",
+        "name": "Golden Dragon"
+      }
+    },
+    {
+      "type": "node",
+      "id": 254979635,
+      "lat": 33.7364262,
+      "lon": 73.0813998,
+      "tags": {
+        "amenity": "cafe",
+        "is_in": "F-6/3, Islamabad",
+        "name": "The Hot Spot Cafe"
+      }
+    },
+    {
+      "type": "node",
+      "id": 659727643,
+      "lat": 33.7354098,
+      "lon": 73.0780948,
+      "tags": {
+        "amenity": "cafe",
+        "is_in": "Kohsar Market, F-6/3, Islamabad",
+        "name": "Table Talk"
+      }
+    },
+    {
+      "type": "node",
+      "id": 659730873,
+      "lat": 33.7262071,
+      "lon": 73.0579305,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Street 3",
+        "amenity": "cafe",
+        "name": "Howdy"
+      }
+    },
+    {
+      "type": "node",
+      "id": 660956958,
+      "lat": 33.7297173,
+      "lon": 73.0755121,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "School Road",
+        "amenity": "pharmacy",
+        "healthcare": "pharmacy",
+        "name": "Shaheen Pharmacy"
+      }
+    },
+    {
+      "type": "node",
+      "id": 660960200,
+      "lat": 33.7294496,
+      "lon": 73.0749265,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "School Road",
+        "amenity": "restaurant",
+        "cuisine": "regional",
+        "name": "Islamabad Vintage Quisine"
+      }
+    },
+    {
+      "type": "node",
+      "id": 660960870,
+      "lat": 33.721965,
+      "lon": 73.0617424,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Bhitai Road",
+        "amenity": "restaurant",
+        "name": "Kitchen Cusine Grill"
+      }
+    },
+    {
+      "type": "node",
+      "id": 660960871,
+      "lat": 33.7217479,
+      "lon": 73.0621813,
+      "tags": {
+        "amenity": "restaurant",
+        "is_in": "F-7/4, Islamabad",
+        "name": "Zefra Restaurant"
+      }
+    },
+    {
+      "type": "node",
+      "id": 663128024,
+      "lat": 33.7296318,
+      "lon": 73.0753504,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "School Road",
+        "amenity": "pharmacy",
+        "brand": "Watsons",
+        "brand:wikidata": "Q7974785",
+        "brand:wikipedia": "en:Watsons",
+        "healthcare": "pharmacy",
+        "name": "Watsons"
+      }
+    },
+    {
+      "type": "node",
+      "id": 663520522,
+      "lat": 33.7293076,
+      "lon": 73.0746698,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "School Road",
+        "alt_name": "Kentucky Fried Chicken",
+        "alt_name:en": "Kentucky Fried Chicken",
+        "alt_name:hi": "केंटुकी फ्राइड चिकन",
+        "alt_name:pa": "ਕੈਂਟੁਕੀ ਫ੍ਰਾਈਡ ਚਿਕਨ",
+        "alt_name:pnb": "کینٹکی فرائیڈ چکن",
+        "alt_name:ur": "کینٹکی فرائیڈ چکن",
+        "amenity": "fast_food",
+        "brand": "KFC",
+        "brand:ar": "دجاج كنتاكي",
+        "brand:en": "KFC",
+        "brand:fa": "کی‌اف‌سی",
+        "brand:hi": "केएफसी",
+        "brand:pa": "ਕੇਐਫਸੀ",
+        "brand:pnb": "کے ایف سی",
+        "brand:ur": "کے ایف سی",
+        "brand:wikidata": "Q524757",
+        "brand:wikipedia": "ur:کینٹکی فرائیڈ چکن",
+        "brand:wikipedia:ar": "دجاج كنتاكي",
+        "brand:wikipedia:fa": "کی‌اف‌سی",
+        "brand:wikipedia:ur": "کینٹکی فرائیڈ چکن",
+        "cuisine": "chicken",
+        "name": "KFC",
+        "name:ar": "دجاج كنتاكي",
+        "name:en": "KFC",
+        "name:fa": "کی‌اف‌سی",
+        "name:hi": "केएफसी",
+        "name:pa": "ਕੇਐਫਸੀ",
+        "name:pnb": "کے ایف سی",
+        "name:ur": "کے ایف سی",
+        "takeaway": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 800039814,
+      "lat": 33.7303805,
+      "lon": 73.075362,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "Luna Caprese"
+      }
+    },
+    {
+      "type": "node",
+      "id": 821664342,
+      "lat": 33.7356049,
+      "lon": 73.0779705,
+      "tags": {
+        "amenity": "cafe",
+        "is_in": "Kohsar Market, F-6/3, Islamabad",
+        "name": "Mocca"
+      }
+    },
+    {
+      "type": "node",
+      "id": 920248536,
+      "lat": 33.7127752,
+      "lon": 73.04055,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Kohistan Road",
+        "name": "Bakeman",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 977855824,
+      "lat": 33.7221222,
+      "lon": 73.0587849,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "amenity": "restaurant",
+        "brand": "Pizza Hut",
+        "brand:ar": "بيتزا هت",
+        "brand:en": "Pizza Hut",
+        "brand:fa": "پیتزا هات",
+        "brand:pnb": "پزا ہٹ",
+        "brand:ur": "پیزا ہٹ",
+        "brand:wikidata": "Q191615",
+        "brand:wikipedia": "ur:پیزا ہٹ",
+        "brand:wikipedia:ar": "بيتزا هت",
+        "brand:wikipedia:fa": "پیتزا هات",
+        "brand:wikipedia:pnb": "پزا ہٹ",
+        "brand:wikipedia:ur": "پیزا ہٹ",
+        "cuisine": "pizza",
+        "name": "Pizza Hut",
+        "name:ar": "بيتزا هت",
+        "name:en": "Pizza Hut",
+        "name:fa": "پیتزا هات",
+        "name:pnb": "پزا ہٹ",
+        "name:ur": "پیزا ہٹ"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1089342762,
+      "lat": 33.7179463,
+      "lon": 73.0854336,
+      "tags": {
+        "name": "Bakery",
+        "shop": "bakery"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1089415483,
+      "lat": 33.7356119,
+      "lon": 73.0785229,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Street 10",
+        "name": "Butcher Shop",
+        "shop": "butcher"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1106378621,
+      "lat": 33.7199355,
+      "lon": 73.0553102,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "College Road",
+        "amenity": "fast_food",
+        "name": "One potato two potato"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1106384012,
+      "lat": 33.7188394,
+      "lon": 73.0547032,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "cafe lazeez"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1140767607,
+      "lat": 33.7225704,
+      "lon": 73.0822723,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Shaheed-e-Millat Road",
+        "amenity": "pharmacy",
+        "healthcare": "pharmacy",
+        "name": "Goodwill Pharmacy"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1230663592,
+      "lat": 33.7291957,
+      "lon": 73.0743875,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "School Road",
+        "name": "Sham's",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1240999870,
+      "lat": 33.712981,
+      "lon": 73.062723,
+      "tags": {
+        "cmt": "25-DEC-09 11:17:57",
+        "description": "25-DEC-09 11:17:57",
+        "ele": "551.197510",
+        "name": "Am-Pm grocery",
+        "shop": "convenience",
+        "source": "GPS",
+        "sym": "Shopping Center"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1243928908,
+      "lat": 33.7299525,
+      "lon": 73.0779994,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Agha Khan Road",
+        "amenity": "restaurant",
+        "brand": "Nando's",
+        "brand:wikidata": "Q3472954",
+        "brand:wikipedia": "en:Nando's",
+        "cuisine": "chicken;portuguese",
+        "name": "Nando's"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1425890636,
+      "lat": 33.7161266,
+      "lon": 73.0428007,
+      "tags": {
+        "name": "Abbasi Market",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1707143902,
+      "lat": 33.7001979,
+      "lon": 73.0702433,
+      "tags": {
+        "amenity": "pharmacy",
+        "dispensing": "yes",
+        "name": "FGD- G7/1 Dispensary"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1707143912,
+      "lat": 33.7004344,
+      "lon": 73.0714557,
+      "tags": {
+        "amenity": "pharmacy",
+        "dispensing": "yes",
+        "name": "Federal Government Dispensary - G-7/1"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1714798901,
+      "lat": 33.711244,
+      "lon": 73.0877349,
+      "tags": {
+        "amenity": "marketplace",
+        "name": "Sunday Bazaar"
+      }
+    },
+    {
+      "type": "node",
+      "id": 1732632465,
+      "lat": 33.7132176,
+      "lon": 73.0634842,
+      "tags": {
+        "addr:street": "AKM Fazul Haq Road",
+        "amenity": "restaurant",
+        "check_date": "2026-08-02",
+        "name": "Savour Foods",
+        "opening_hours": "24/7"
+      }
+    },
+    {
+      "type": "node",
+      "id": 2351617540,
+      "lat": 33.7118282,
+      "lon": 73.0606103,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Jinnah Avenue",
+        "amenity": "fast_food",
+        "brand": "سب وے",
+        "brand:ar": "صبوي",
+        "brand:ur": "سب وے",
+        "brand:website": "https://www.subway.com",
+        "brand:wikidata": "Q244457",
+        "brand:wikipedia": "ar:صب واي",
+        "name": "سب وے",
+        "name:ar": "صبوي",
+        "name:de": "Subway",
+        "name:en": "Subway",
+        "name:es": "Subway",
+        "name:ur": "سب وے"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3517203736,
+      "lat": 33.706653,
+      "lon": 73.0372131,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Street 43",
+        "amenity": "food_court",
+        "name": "Dhaka Darbar"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3517204090,
+      "lat": 33.7092377,
+      "lon": 73.0688236,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Street 4",
+        "amenity": "restaurant",
+        "name": "Zeeshan Meat & Chicken Shop"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3517204240,
+      "lat": 33.711254,
+      "lon": 73.0379505,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Johar Road",
+        "amenity": "restaurant",
+        "name": "Karachi Biryani & Nihari House"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3517204510,
+      "lat": 33.7183104,
+      "lon": 73.0911371,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:postcode": "44000",
+        "addr:street": "Begum Iqbal Sarfraz Road (Bazar Road)",
+        "amenity": "restaurant",
+        "name": "Naan Centre and Restaurant",
+        "name:en": "Naan Centre and Restaurant"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3517205253,
+      "lat": 33.7225554,
+      "lon": 73.0597695,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "F7 markaz",
+        "amenity": "restaurant",
+        "cuisine": "pizza",
+        "name": "Papasalis Italian Restaurant",
+        "smoking": "no"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3662871365,
+      "lat": 33.7221913,
+      "lon": 73.057977,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "College Road",
+        "amenity": "restaurant",
+        "cuisine": "regional",
+        "name": "Atrio Cafe & Grill"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4261721890,
+      "lat": 33.7126976,
+      "lon": 73.0404178,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Kohistan Road",
+        "name": "M&S Store",
+        "shop": "supermarket"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4311768912,
+      "lat": 33.7094263,
+      "lon": 73.0464423,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "اسٹریٹ 48",
+        "amenity": "restaurant",
+        "name": "چائنا ٹاؤن",
+        "name:en": "China Town",
+        "name:ur": "چائنا ٹاؤن"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4322685992,
+      "lat": 33.7210598,
+      "lon": 73.0511756,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Street 16",
+        "amenity": "fast_food",
+        "brand": "Hardee's",
+        "brand:ar": "هارديز",
+        "brand:ur": "ہارڈیز",
+        "brand:wikidata": "Q1585088",
+        "brand:wikipedia": "ur:ہارڈیز",
+        "brand:wikipedia:ur": "ہارڈیز",
+        "cuisine": "burger",
+        "name": "Hardee's",
+        "name:ar": "هارديز",
+        "name:en": "Hardee's",
+        "name:ur": "ہارڈیز",
+        "takeaway": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4322750389,
+      "lat": 33.7219919,
+      "lon": 73.0588019,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "Khiva",
+        "name:en": "Khiva"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4397131303,
+      "lat": 33.7354388,
+      "lon": 73.0781868,
+      "tags": {
+        "addr:city": "F6, Islamabad",
+        "addr:street": "Kohsar market",
+        "amenity": "cafe",
+        "name": "Street 1 cafe",
+        "smoking": "separated"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4397131505,
+      "lat": 33.7354879,
+      "lon": 73.0782857,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "amenity": "cafe",
+        "brand": "گلوریا جینز",
+        "brand:ar": "قلوريا جينز",
+        "brand:ur": "گلوریا جینز",
+        "brand:website": "https://gloriajeanscoffees.com.pk",
+        "brand:wikidata": "Q2666365",
+        "brand:wikipedia": "ar:قلوريا جينز كافيه",
+        "brand:wikipedia:ar": "قلوريا جينز كافيه",
+        "cuisine": "coffee_shop",
+        "name": "گلوریا جینز",
+        "name:ar": "قلوريا جينز",
+        "name:en": "Gloria Jean's",
+        "name:ur": "گلوریا جینز",
+        "official_name": "گلوریا جینز کافیز",
+        "official_name:ar": "قلوريا جينز كافيه",
+        "official_name:ur": "گلوریا جینز کافیز",
+        "shop": "coffee"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4397142566,
+      "lat": 33.7213731,
+      "lon": 73.0593553,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Bhitai Road",
+        "amenity": "restaurant",
+        "name": "Kishmish"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4397155876,
+      "lat": 33.7193315,
+      "lon": 73.0552023,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "F7 markaz",
+        "amenity": "restaurant",
+        "name": "Roasters"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4515463994,
+      "lat": 33.7115228,
+      "lon": 73.0695947,
+      "tags": {
+        "name": "Al-Habib Market",
+        "name:en": "Al-Habib Market",
+        "shop": "supermarket"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4548133290,
+      "lat": 33.7123306,
+      "lon": 73.0372013,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Johar Road",
+        "amenity": "fast_food",
+        "name": "Subway F8"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4585250592,
+      "lat": 33.7262815,
+      "lon": 73.0578779,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Street 4",
+        "amenity": "cafe",
+        "name": "Sitar Buksh",
+        "name:en": "Sitar Buksh"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4603322696,
+      "lat": 33.7115709,
+      "lon": 73.0410826,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Kohistan Road",
+        "name": "Meat Mart",
+        "shop": "butcher"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4774755948,
+      "lat": 33.7076313,
+      "lon": 73.0493936,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "amenity": "fast_food",
+        "brand": "کینٹکی فرائیڈ چکن",
+        "brand:ar": "دجاج كنتاكي",
+        "brand:en": "KFC",
+        "brand:fa": "کی‌اف‌سی",
+        "brand:ur": "کینٹکی فرائیڈ چکن",
+        "brand:wikidata": "Q524757",
+        "brand:wikipedia": "ur:کینٹکی فرائیڈ چکن",
+        "brand:wikipedia:ar": "دجاج كنتاكي",
+        "brand:wikipedia:fa": "کی‌اف‌سی",
+        "brand:wikipedia:ur": "کینٹکی فرائیڈ چکن",
+        "cuisine": "chicken",
+        "name": "کینٹکی فرائیڈ چکن",
+        "name:ar": "دجاج كنتاكي",
+        "name:en": "KFC",
+        "name:fa": "کی‌اف‌سی",
+        "name:ur": "کینٹکی فرائیڈ چکن",
+        "takeaway": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4774757537,
+      "lat": 33.7076945,
+      "lon": 73.0490128,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "amenity": "restaurant",
+        "brand": "پیزا ہٹ",
+        "brand:ar": "بيتزا هت",
+        "brand:en": "Pizza Hut",
+        "brand:fa": "پیتزا هات",
+        "brand:pnb": "پزا ہٹ",
+        "brand:ur": "پیزا ہٹ",
+        "brand:wikidata": "Q191615",
+        "brand:wikipedia": "ur:پیزا ہٹ",
+        "brand:wikipedia:ar": "بيتزا هت",
+        "brand:wikipedia:fa": "پیتزا هات",
+        "brand:wikipedia:pnb": "پزا ہٹ",
+        "brand:wikipedia:ur": "پیزا ہٹ",
+        "cuisine": "pizza",
+        "name": "پیزا ہٹ",
+        "name:ar": "بيتزا هت",
+        "name:en": "Pizza Hut",
+        "name:fa": "پیتزا هات",
+        "name:pnb": "پزا ہٹ",
+        "name:ur": "پیزا ہٹ"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4823221728,
+      "lat": 33.7121435,
+      "lon": 73.0373314,
+      "tags": {
+        "amenity": "fast_food",
+        "name": "Boom Boom Fast Food",
+        "name:en": "Boom Boom Fast Food"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4823225325,
+      "lat": 33.7105969,
+      "lon": 73.0388428,
+      "tags": {
+        "amenity": "fast_food",
+        "name": "Food Street  F-8 Markaz",
+        "name:en": "Food Street  F-8 Markaz"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4874973780,
+      "lat": 33.7166075,
+      "lon": 73.0842635,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Street 92",
+        "amenity": "pharmacy",
+        "description": "A big store for buying medicines and drugs.",
+        "healthcare": "pharmacy",
+        "name": "Truworth Drug store"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4876124464,
+      "lat": 33.7130611,
+      "lon": 73.0914223,
+      "tags": {
+        "description": "All daily use things are available.",
+        "name": "Hammad General Store",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4943934760,
+      "lat": 33.737907,
+      "lon": 73.0935143,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Constitution Avenue",
+        "amenity": "cafe",
+        "name": "Cafeteria"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4945722979,
+      "lat": 33.7223405,
+      "lon": 73.0881298,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Street 90",
+        "amenity": "restaurant",
+        "name": "Nirvana Lounge"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4954380784,
+      "lat": 33.7260913,
+      "lon": 73.0877828,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Jinnah Avenue",
+        "amenity": "restaurant",
+        "name": "Mr. Cod"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4954380794,
+      "lat": 33.7254731,
+      "lon": 73.0866252,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Jinnah Avenue",
+        "amenity": "restaurant",
+        "name": "Fijji's Grill"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4954380796,
+      "lat": 33.7252265,
+      "lon": 73.0866065,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Jinnah Avenue",
+        "amenity": "restaurant",
+        "name": "BBQ Tonight"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4954380801,
+      "lat": 33.7238252,
+      "lon": 73.084277,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "AKM Fazul Haq Road",
+        "amenity": "restaurant",
+        "name": "Shenwari Foods"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4954380802,
+      "lat": 33.7237682,
+      "lon": 73.0833041,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Jinnah Avenue",
+        "amenity": "restaurant",
+        "name": "Hamza Food"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4954380804,
+      "lat": 33.7235363,
+      "lon": 73.0828922,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Jinnah Avenue",
+        "amenity": "cafe",
+        "name": "Milkshake Place"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4954380806,
+      "lat": 33.7231617,
+      "lon": 73.0827422,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Shaheed-e-Millat Road",
+        "amenity": "restaurant",
+        "name": "Abbasi Restaurant"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4954380808,
+      "lat": 33.7231076,
+      "lon": 73.082357,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Shaheed-e-Millat Road",
+        "amenity": "fast_food",
+        "name": "Gogo Chicken Broast"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4954642416,
+      "lat": 33.7229262,
+      "lon": 73.0816995,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Jinnah Avenue",
+        "amenity": "marketplace",
+        "name": "Ghausia Plaza"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4954642830,
+      "lat": 33.7224539,
+      "lon": 73.0820408,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "AKM Fazul Haq Road",
+        "amenity": "pharmacy",
+        "healthcare": "pharmacy",
+        "name": "Nayab Labs & Diagnostic Centre"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4954657330,
+      "lat": 33.7209365,
+      "lon": 73.0779117,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Jinnah Avenue",
+        "amenity": "restaurant",
+        "name": "Usmania Restaurant"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4954690479,
+      "lat": 33.7202601,
+      "lon": 73.076643,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Jinnah Avenue",
+        "amenity": "restaurant",
+        "name": "Ramna Restaurant"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4954690480,
+      "lat": 33.7201862,
+      "lon": 73.0776573,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "AKM Fazul Haq Road",
+        "amenity": "fast_food",
+        "name": "Food for U Restaurant"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4954690481,
+      "lat": 33.7203566,
+      "lon": 73.0773636,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Jinnah Avenue",
+        "amenity": "restaurant",
+        "name": "Shah Restaurant"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4954690482,
+      "lat": 33.7199391,
+      "lon": 73.0760726,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Jinnah Avenue",
+        "amenity": "fast_food",
+        "name": "Butt Foods"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4954690483,
+      "lat": 33.7200044,
+      "lon": 73.0761819,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Jinnah Avenue",
+        "amenity": "marketplace",
+        "name": "Ayesha Plaza"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4954690485,
+      "lat": 33.7201748,
+      "lon": 73.076503,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Jinnah Avenue",
+        "amenity": "restaurant",
+        "name": "Chef Mehbobs Kitchen"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4954690489,
+      "lat": 33.7200527,
+      "lon": 73.076701,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Jinnah Avenue",
+        "amenity": "restaurant",
+        "name": "Raza Restaurant"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4954775532,
+      "lat": 33.7193565,
+      "lon": 73.0754343,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Jinnah Avenue",
+        "amenity": "restaurant",
+        "name": "Salt n Pepper"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4954775546,
+      "lat": 33.7190921,
+      "lon": 73.0748384,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Jinnah Avenue",
+        "amenity": "marketplace",
+        "name": "Waheed Plaza"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4954775563,
+      "lat": 33.7187113,
+      "lon": 73.0738577,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Jinnah Avenue",
+        "amenity": "restaurant",
+        "name": "Omar Khayyam Restaurant"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4954775572,
+      "lat": 33.7202785,
+      "lon": 73.0733323,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Service Road South F-6;Service Road West F-6",
+        "amenity": "cafe",
+        "name": "Old School Cafe"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4954775573,
+      "lat": 33.7198012,
+      "lon": 73.0737336,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Jinnah Avenue",
+        "amenity": "restaurant",
+        "name": "Go Organic"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4954775577,
+      "lat": 33.72037,
+      "lon": 73.0734987,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Service Road South F-6;Service Road West F-6",
+        "amenity": "cafe",
+        "name": "Cannoli by Cafe Soul"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4954775578,
+      "lat": 33.7205159,
+      "lon": 73.0737842,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Service Road South F-6;Service Road West F-6",
+        "amenity": "cafe",
+        "name": "Burning Brownie"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4954797285,
+      "lat": 33.7152561,
+      "lon": 73.0816674,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Street 30",
+        "amenity": "marketplace",
+        "name": "Irum Market"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4954797286,
+      "lat": 33.7148698,
+      "lon": 73.0814557,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Street 30",
+        "name": "Utility Store",
+        "shop": "supermarket"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4954968366,
+      "lat": 33.7172481,
+      "lon": 73.0843474,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Street 92",
+        "amenity": "restaurant",
+        "name": "Halwa Puri"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4954968367,
+      "lat": 33.7173278,
+      "lon": 73.0844788,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Street 92",
+        "amenity": "fast_food",
+        "name": "Mirch Masala Food"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4954968368,
+      "lat": 33.7177138,
+      "lon": 73.0851637,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Street 92",
+        "amenity": "fast_food",
+        "name": "Melody Food Park"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4954968369,
+      "lat": 33.717815,
+      "lon": 73.0855873,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Shaheed-e-Millat Road",
+        "amenity": "restaurant",
+        "name": "Royal Afghan"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4954968370,
+      "lat": 33.7176107,
+      "lon": 73.0849384,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Street 92",
+        "amenity": "restaurant",
+        "name": "Phajja Siri Paye"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4954968371,
+      "lat": 33.7169045,
+      "lon": 73.0846689,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Street 92",
+        "amenity": "restaurant",
+        "name": "Taste & Taste"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4954968373,
+      "lat": 33.7167883,
+      "lon": 73.0849712,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Street 92",
+        "amenity": "restaurant",
+        "name": "New Raja Restaurant"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4955166931,
+      "lat": 33.716133,
+      "lon": 73.0860537,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Street 92",
+        "amenity": "restaurant",
+        "name": "Avari Tower Isl"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4956514625,
+      "lat": 33.7074366,
+      "lon": 73.0492152,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "amenity": "fast_food",
+        "brand": "برگر کنگ",
+        "brand:wikidata": "Q177054",
+        "brand:wikipedia": "ur:برگر کنگ",
+        "cuisine": "burger",
+        "name": "برگر کنگ",
+        "name:ar": "برجر كنج",
+        "name:de": "Burger King",
+        "name:en": "Burger King",
+        "name:ks": "برغر كينغ",
+        "name:pnb": "برگر کنگ",
+        "name:ps": "برګر کنگ",
+        "name:sd": "برگر بادشاھ",
+        "name:ur": "برگر کنگ",
+        "takeaway": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4956514628,
+      "lat": 33.7079866,
+      "lon": 73.0503632,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Nazim ud Din Road",
+        "name": "Al Fatah",
+        "shop": "supermarket"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4956514629,
+      "lat": 33.7079219,
+      "lon": 73.0502264,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Nazim ud Din Road",
+        "amenity": "restaurant",
+        "brand": "TGI Friday's",
+        "brand:wikidata": "Q1524184",
+        "brand:wikipedia": "en:TGI Fridays",
+        "cuisine": "american",
+        "name": "TGI Friday's"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4956514631,
+      "lat": 33.7075493,
+      "lon": 73.0494673,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:housenumber": "The Centaurus Mall",
+        "addr:street": "Jinnah Avenue",
+        "amenity": "restaurant",
+        "name": "Pappa Roti"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4956514633,
+      "lat": 33.7076988,
+      "lon": 73.0495854,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:housenumber": "The Centaurus Mall",
+        "addr:street": "Jinnah Avenue",
+        "amenity": "fast_food",
+        "brand": "ہارڈیز",
+        "brand:ar": "هارديز",
+        "brand:ur": "ہارڈیز",
+        "brand:wikidata": "Q1585088",
+        "brand:wikipedia": "ur:ہارڈیز",
+        "brand:wikipedia:ur": "ہارڈیز",
+        "cuisine": "burger",
+        "name": "ہارڈیز",
+        "name:ar": "هارديز",
+        "name:en": "Hardee's",
+        "name:ur": "ہارڈیز",
+        "takeaway": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4956519716,
+      "lat": 33.7077879,
+      "lon": 73.0492337,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:housenumber": "The Centaurus Mall",
+        "addr:street": "Nazim ud Din Road",
+        "amenity": "restaurant",
+        "name": "China Town"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4956663335,
+      "lat": 33.7181613,
+      "lon": 73.090843,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Begum Iqbal Sarfraz Road (Bazar Road)",
+        "amenity": "restaurant",
+        "name": "Lavender"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4956663357,
+      "lat": 33.7094012,
+      "lon": 73.0915774,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Shaheed-e-Millat Road",
+        "name": "Akhbar Market",
+        "shop": "supermarket"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4956687764,
+      "lat": 33.7083527,
+      "lon": 73.0893162,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Street 44",
+        "amenity": "restaurant",
+        "name": "Ravi Restaurant"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4956687765,
+      "lat": 33.7082225,
+      "lon": 73.0890661,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Street 44",
+        "amenity": "restaurant",
+        "name": "Irum Hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4956687766,
+      "lat": 33.7081294,
+      "lon": 73.0888889,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Street 44",
+        "amenity": "restaurant",
+        "name": "Ramna Restaurant"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4956687767,
+      "lat": 33.7081719,
+      "lon": 73.088968,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Street 44",
+        "name": "Islamabad Masala Jaat",
+        "shop": "convenience"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4956687772,
+      "lat": 33.7079253,
+      "lon": 73.0885292,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Street 44",
+        "amenity": "restaurant",
+        "name": "Arsalan Foods & Refreshment"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4956687773,
+      "lat": 33.7078835,
+      "lon": 73.0884451,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Street 44",
+        "amenity": "restaurant",
+        "name": "Allah Badshah Lahori Bhasha Food"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4956687774,
+      "lat": 33.7074853,
+      "lon": 73.0888669,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Khayaban-e-Suhrwardy",
+        "amenity": "restaurant",
+        "name": "Milko Foods"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4956758365,
+      "lat": 33.7073826,
+      "lon": 73.0886597,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Khayaban-e-Suhrwardy",
+        "amenity": "restaurant",
+        "name": "New Ghausia"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4956758366,
+      "lat": 33.7076169,
+      "lon": 73.0879302,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Street 44",
+        "amenity": "restaurant",
+        "name": "Mallik's"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4956837605,
+      "lat": 33.7099374,
+      "lon": 73.0846582,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Street 48",
+        "name": "Utility Store",
+        "shop": "supermarket"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4957032801,
+      "lat": 33.7302041,
+      "lon": 73.0768512,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "School Road",
+        "amenity": "restaurant",
+        "name": "Munchies"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4957032803,
+      "lat": 33.7302643,
+      "lon": 73.0761811,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "School Road",
+        "amenity": "cafe",
+        "name": "Cafe Behbud"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4957032804,
+      "lat": 33.7301281,
+      "lon": 73.0766835,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "School Road",
+        "amenity": "restaurant",
+        "name": "Istanbul Restaurant"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4957032810,
+      "lat": 33.729404,
+      "lon": 73.0756767,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "School Road",
+        "amenity": "restaurant",
+        "name": "Naan Dhaaba"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4957032819,
+      "lat": 33.7295399,
+      "lon": 73.0750807,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "School Road",
+        "amenity": "restaurant",
+        "name": "Casa Rouge"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4957032922,
+      "lat": 33.7273962,
+      "lon": 73.0735672,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Agha Khan Road",
+        "amenity": "restaurant",
+        "name": "MeatEX"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4957032925,
+      "lat": 33.7271383,
+      "lon": 73.0721657,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Street 41",
+        "amenity": "restaurant",
+        "name": "Pizza Party"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4957032926,
+      "lat": 33.728528,
+      "lon": 73.0713584,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Street 27",
+        "amenity": "restaurant",
+        "name": "川粤府"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4963837785,
+      "lat": 33.7155204,
+      "lon": 73.0364167,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "اسٹریٹ 18",
+        "amenity": "restaurant",
+        "name": "خصوصی گرم برتن",
+        "name:ar": "وعاء ساخن خاص",
+        "name:ur": "خصوصی گرم برتن",
+        "name:zh": "特色火锅"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4963837791,
+      "lat": 33.717214,
+      "lon": 73.0378757,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Kohistan Road",
+        "amenity": "restaurant",
+        "name": "Chinese Restaurant"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4963837795,
+      "lat": 33.7192009,
+      "lon": 73.0431634,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Street 72",
+        "amenity": "restaurant",
+        "name": "Daily Meal"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4963837798,
+      "lat": 33.7135207,
+      "lon": 73.0486339,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "کاغان روڈ",
+        "amenity": "restaurant",
+        "name": "چوانکسنگ ہوٹل",
+        "name:ar": "فندق تشوانكسنغ",
+        "name:ur": "چوانکسنگ ہوٹل",
+        "name:zh": "川兴饭店"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4963837804,
+      "lat": 33.7164566,
+      "lon": 73.0422937,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Street 1",
+        "amenity": "fast_food",
+        "name": "Super Karachi Burger"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4963837805,
+      "lat": 33.7166856,
+      "lon": 73.0423338,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Street 6",
+        "amenity": "restaurant",
+        "name": "Abbasi Restaurant & Naan Shop"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4963837807,
+      "lat": 33.7131327,
+      "lon": 73.0450624,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "اسٹریٹ 68",
+        "amenity": "restaurant",
+        "name": "نیو اورینٹل سنکیانگ ہوٹل",
+        "name:ar": "فندق شينجيانغ الشرقي الجديد",
+        "name:ur": "نیو اورینٹل سنکیانگ ہوٹل",
+        "name:zh": "新东方新疆饭店"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4963837820,
+      "lat": 33.7063751,
+      "lon": 73.0378758,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Street 33",
+        "name": "Kitchen Cuisine",
+        "shop": "bakery"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4963838221,
+      "lat": 33.706272,
+      "lon": 73.0377001,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Street 33",
+        "amenity": "food_court",
+        "name": "New Yorker Pizza"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4963838227,
+      "lat": 33.7054345,
+      "lon": 73.0422228,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Johar Road",
+        "amenity": "restaurant",
+        "name": "Chinese Restaurant"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4963936785,
+      "lat": 33.712421,
+      "lon": 73.0376848,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Johar Road",
+        "amenity": "cafe",
+        "name": "Cafe101"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4963936789,
+      "lat": 33.7119288,
+      "lon": 73.0377914,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Johar Road",
+        "amenity": "cafe",
+        "name": "Kafe kaam"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4963936790,
+      "lat": 33.7119851,
+      "lon": 73.0388392,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Johar Road",
+        "amenity": "restaurant",
+        "name": "Haleem Ghar"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4963936797,
+      "lat": 33.7095159,
+      "lon": 73.0407839,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Kaghan Road",
+        "amenity": "fast_food",
+        "name": "Gourmet Foods"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4963936803,
+      "lat": 33.7104496,
+      "lon": 73.0394578,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Johar Road",
+        "amenity": "food_court",
+        "name": "Chacha Burger"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4963936808,
+      "lat": 33.7106399,
+      "lon": 73.0384334,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Johar Road",
+        "amenity": "restaurant",
+        "name": "Lahori Tikka & Take Away"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4963936809,
+      "lat": 33.7105273,
+      "lon": 73.0385462,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Johar Road",
+        "amenity": "fast_food",
+        "name": "Foody Moody"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4963936811,
+      "lat": 33.711293,
+      "lon": 73.0407672,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Kohistan Road",
+        "amenity": "food_court",
+        "name": "Awan Foods"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4963936813,
+      "lat": 33.7104304,
+      "lon": 73.0412128,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Kohistan Road",
+        "amenity": "restaurant",
+        "name": "Lodhi Restaurant"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4963977789,
+      "lat": 33.7092133,
+      "lon": 73.0460025,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Street 48",
+        "amenity": "cafe",
+        "name": "Social Cafe"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4963977790,
+      "lat": 33.7091354,
+      "lon": 73.0460692,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Street 48",
+        "amenity": "restaurant",
+        "name": "Mister Naan & Restaurant"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4963977791,
+      "lat": 33.7088643,
+      "lon": 73.0460494,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Street 48",
+        "amenity": "restaurant",
+        "name": "Mashallah Restaurant"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4963977793,
+      "lat": 33.7087382,
+      "lon": 73.0433933,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Street 51",
+        "name": "Tee's Cakery",
+        "shop": "bakery"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4964054196,
+      "lat": 33.7275103,
+      "lon": 73.0476565,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Street 11",
+        "amenity": "restaurant",
+        "name": "Texas Steak House"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4964054202,
+      "lat": 33.7241086,
+      "lon": 73.0369239,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Street 6",
+        "amenity": "cafe",
+        "name": "Pops Café"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4964054203,
+      "lat": 33.7239258,
+      "lon": 73.0401171,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Street 27",
+        "amenity": "marketplace",
+        "name": "CDA Market"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4964054205,
+      "lat": 33.7198039,
+      "lon": 73.036006,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Street 25",
+        "amenity": "food_court",
+        "name": "Naval Food Court"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4964054211,
+      "lat": 33.7220014,
+      "lon": 73.0368433,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Street 6",
+        "amenity": "food_court",
+        "name": "Chickenchips"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4964054212,
+      "lat": 33.7217293,
+      "lon": 73.0361402,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Street 13",
+        "amenity": "food_court",
+        "name": "Pizzarium Pakistan"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4964228631,
+      "lat": 33.7230739,
+      "lon": 73.0509371,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Street 18",
+        "name": "Hot Bake",
+        "shop": "bakery"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4964228637,
+      "lat": 33.7264413,
+      "lon": 73.0576451,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Street 4",
+        "amenity": "restaurant",
+        "name": "Char Grill Central - CGC"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4964228639,
+      "lat": 33.7215553,
+      "lon": 73.0508982,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Street 16",
+        "amenity": "cafe",
+        "name": "Yum Chinese & Thai"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4964243450,
+      "lat": 33.7194476,
+      "lon": 73.0525948,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "College Road",
+        "name": "Gourmet Bakers",
+        "shop": "bakery"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4964243452,
+      "lat": 33.7194009,
+      "lon": 73.0533589,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "College Road",
+        "amenity": "fast_food",
+        "brand": "Subway",
+        "brand:ar": "صبوي",
+        "brand:ur": "سب وے",
+        "brand:website": "https://www.subway.com",
+        "brand:wikidata": "Q244457",
+        "brand:wikipedia": "ar:صب واي",
+        "cuisine": "sandwich",
+        "name": "Subway",
+        "name:ar": "صبوي",
+        "name:de": "Subway",
+        "name:en": "Subway",
+        "name:es": "Subway",
+        "name:ur": "سب وے",
+        "takeaway": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4964243453,
+      "lat": 33.7195471,
+      "lon": 73.0537104,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "College Road",
+        "amenity": "restaurant",
+        "name": "Mr Chips"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4964243455,
+      "lat": 33.7182739,
+      "lon": 73.0533699,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "College Road",
+        "amenity": "ice_cream",
+        "name": "Marble Stone Ice Cream"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4964243458,
+      "lat": 33.7194022,
+      "lon": 73.0553382,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Bhitai Road",
+        "amenity": "restaurant",
+        "internet_access": "wlan",
+        "name": "MJ's Bakery & Coffee House"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4964243460,
+      "lat": 33.7202854,
+      "lon": 73.0555366,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "amenity": "fast_food",
+        "brand": "McDonald's",
+        "brand:ar": "مكدونالدز",
+        "brand:de": "McDonald’s",
+        "brand:en": "McDonald's",
+        "brand:fa": "مکدونالدز",
+        "brand:pnb": "میکڈونلڈز",
+        "brand:ps": "مکډونالډز",
+        "brand:ru": "Макдоналдс",
+        "brand:ur": "مکڈونلڈز",
+        "brand:wikidata": "Q38076",
+        "brand:wikipedia": "ur:مکڈونلڈز",
+        "brand:wikipedia:ar": "مكدونالدز",
+        "brand:wikipedia:fa": "مکدونالدز",
+        "brand:wikipedia:pnb": "میکڈونلڈز",
+        "brand:wikipedia:ps": "مکډونالډز",
+        "brand:wikipedia:ur": "مکڈونلڈز",
+        "cuisine": "burger",
+        "name": "McDonald's",
+        "name:ar": "مكدونالدز",
+        "name:de": "McDonald’s",
+        "name:en": "McDonald's",
+        "name:fa": "مکدونالدز",
+        "name:pnb": "میکڈونلڈز",
+        "name:ps": "مکډونالډز",
+        "name:ru": "Макдоналдс",
+        "name:ur": "مکڈونلڈز",
+        "takeaway": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4964243461,
+      "lat": 33.7203457,
+      "lon": 73.0554308,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "College Road",
+        "amenity": "fast_food",
+        "name": "Tayto Burgers"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4964243462,
+      "lat": 33.7211618,
+      "lon": 73.0561589,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "College Road",
+        "amenity": "restaurant",
+        "name": "Kabul Restaurant"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4964257362,
+      "lat": 33.721194,
+      "lon": 73.0577597,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Bhitai Road",
+        "amenity": "food_court",
+        "name": "F7 Food Court"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4964257364,
+      "lat": 33.7217562,
+      "lon": 73.0573952,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "College Road",
+        "amenity": "restaurant",
+        "name": "Captain Cook's"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4964257370,
+      "lat": 33.7216979,
+      "lon": 73.0585612,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "College Road",
+        "name": "Rasheed Sweets",
+        "shop": "bakery"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4964257372,
+      "lat": 33.7218302,
+      "lon": 73.058805,
+      "tags": {
+        "addr:city:ur": "اسلام آباد",
+        "amenity": "restaurant",
+        "name": "PlanC"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4964257373,
+      "lat": 33.7211727,
+      "lon": 73.0592662,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Bhitai Road",
+        "name": "Meat One",
+        "shop": "butcher"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4964257374,
+      "lat": 33.7214809,
+      "lon": 73.0592852,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Bhitai Road",
+        "amenity": "restaurant",
+        "name": "Tiramisu Restaurant"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4964257377,
+      "lat": 33.72158,
+      "lon": 73.0598708,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Bhitai Road",
+        "name": "Toast'd Cafe and Bakery",
+        "shop": "bakery"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4964257379,
+      "lat": 33.7229255,
+      "lon": 73.0596366,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "College Road",
+        "amenity": "restaurant",
+        "name": "Yummy - 36 Restaurant"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4964257385,
+      "lat": 33.7228254,
+      "lon": 73.059838,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "College Road",
+        "amenity": "cafe",
+        "name": "Café Burn out"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4965273733,
+      "lat": 33.7116171,
+      "lon": 73.0551622,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "amenity": "restaurant",
+        "name": "چینی ہوٹل",
+        "name:es": "Hotel Chino",
+        "name:ur": "چینی ہوٹل",
+        "name:zh": "中国饭店"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4965273735,
+      "lat": 33.7150945,
+      "lon": 73.0546434,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Street 31",
+        "amenity": "fast_food",
+        "name": "Farooq Refreshment"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4965273742,
+      "lat": 33.7164252,
+      "lon": 73.0568212,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Street 37",
+        "amenity": "restaurant",
+        "name": "Urumqi Muslim Restaurant"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4966256871,
+      "lat": 33.7088753,
+      "lon": 73.0555289,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Faisal Avenue",
+        "amenity": "pharmacy",
+        "name": "D.Watson Chemist"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4966256872,
+      "lat": 33.7089179,
+      "lon": 73.0554967,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Faisal Avenue",
+        "amenity": "fast_food",
+        "name": "Shawarma stand"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4966256874,
+      "lat": 33.7095304,
+      "lon": 73.0564569,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "جناح ایونیو",
+        "name": "جمیل مٹھائی",
+        "name:en": "Jamil Sweets",
+        "name:ur": "جمیل مٹھائی",
+        "shop": "bakery"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4966256875,
+      "lat": 33.7092472,
+      "lon": 73.0567891,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "AKM Fazul Haq Road",
+        "amenity": "pharmacy",
+        "name": "Citi Lab"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4966256877,
+      "lat": 33.7098416,
+      "lon": 73.0579085,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "AKM Fazul Haq Road",
+        "amenity": "pharmacy",
+        "name": "Shaukat Khanum Laboratory Collection Centre"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4966256882,
+      "lat": 33.7106538,
+      "lon": 73.0585112,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Jinnah Avenue",
+        "amenity": "restaurant",
+        "name": "Dragon City Chinese"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4966256884,
+      "lat": 33.7110768,
+      "lon": 73.0593078,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Jinnah Avenue",
+        "amenity": "restaurant",
+        "name": "Domino's Pizza"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4966256885,
+      "lat": 33.7109178,
+      "lon": 73.0594997,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "AKM Fazul Haq Road",
+        "amenity": "restaurant",
+        "name": "Wang Fu"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4966256888,
+      "lat": 33.7121005,
+      "lon": 73.0610957,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Jinnah Avenue",
+        "amenity": "restaurant",
+        "name": "Jahangir Restaurant"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4966256889,
+      "lat": 33.7121982,
+      "lon": 73.061267,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Jinnah Avenue",
+        "amenity": "restaurant",
+        "name": "Red Onion"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4966256891,
+      "lat": 33.712023,
+      "lon": 73.0623767,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "AKM Fazul Haq Road",
+        "amenity": "restaurant",
+        "name": "Karachi Restaurant"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4966256897,
+      "lat": 33.7147642,
+      "lon": 73.0663098,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Jinnah Avenue",
+        "name": "Fresco Sweets",
+        "shop": "bakery"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4966256900,
+      "lat": 33.7156943,
+      "lon": 73.0680533,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Jinnah Avenue",
+        "alt_name": "Dunkin' Donuts",
+        "amenity": "fast_food",
+        "brand": "Dunkin'",
+        "brand:ar": "دانكن دونتس",
+        "brand:ur": "ڈنکن ڈونٹس",
+        "brand:wikidata": "Q847743",
+        "brand:wikipedia": "ar:دانكن دونتس",
+        "cuisine": "donut;coffee_shop",
+        "name": "Dunkin'",
+        "name:ar": "دانكن دونتس",
+        "name:en": "Dunkin' Donuts",
+        "name:ur": "ڈنکن ڈونٹس",
+        "takeaway": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4966256901,
+      "lat": 33.715561,
+      "lon": 73.0683244,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "AKM Fazul Haq Road",
+        "name": "Tehzeeb Bakers Blue Area",
+        "shop": "bakery"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4966256902,
+      "lat": 33.7153099,
+      "lon": 73.0685093,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "AKM Fazul Haq Road",
+        "amenity": "restaurant",
+        "name": "Italian Pizza"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4966290314,
+      "lat": 33.7117683,
+      "lon": 73.0704198,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Street 55",
+        "amenity": "pharmacy",
+        "name": "Federal Government Dispensar"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4966360744,
+      "lat": 33.7072679,
+      "lon": 73.0668814,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Gali 51",
+        "name": "Malik Cash& Carry",
+        "shop": "supermarket"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4966360745,
+      "lat": 33.7066071,
+      "lon": 73.0676033,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Sultan Bahu Road",
+        "amenity": "restaurant",
+        "name": "Hotel Blue Sky"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4966360750,
+      "lat": 33.7068844,
+      "lon": 73.0688853,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Sultan Bahu Road",
+        "amenity": "restaurant",
+        "name": "Oshal Restaurant"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4966360756,
+      "lat": 33.7056696,
+      "lon": 73.0673887,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Sachal Sarmast Road (G7)",
+        "name": "Sitara Sweets & Bakers",
+        "shop": "bakery"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4966360758,
+      "lat": 33.704967,
+      "lon": 73.0678723,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Sachal Sarmast Road (G7)",
+        "amenity": "restaurant",
+        "name": "Taste and Take"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4966360759,
+      "lat": 33.7052156,
+      "lon": 73.0676948,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Sachal Sarmast Road (G7)",
+        "amenity": "restaurant",
+        "name": "Madina Restaurant"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4966360761,
+      "lat": 33.7054526,
+      "lon": 73.0681151,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Sachal Sarmast Road (G7)",
+        "amenity": "pharmacy",
+        "name": "Minahil Pharmacy"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4966360763,
+      "lat": 33.705164,
+      "lon": 73.069478,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Sachal Sarmast Road (G7)",
+        "amenity": "restaurant",
+        "name": "Food Street"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4966360766,
+      "lat": 33.7054761,
+      "lon": 73.0734845,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Gali 96",
+        "amenity": "restaurant",
+        "name": "Hungers Hut"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4966360767,
+      "lat": 33.7034937,
+      "lon": 73.072011,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Muhammad Buksh Road",
+        "amenity": "restaurant",
+        "name": "Hotel Al-Umar & Restaurant"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4966360768,
+      "lat": 33.703386,
+      "lon": 73.07178,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Muhammad Buksh Road",
+        "amenity": "restaurant",
+        "name": "Lassi Dhaba"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5020706021,
+      "lat": 33.7101662,
+      "lon": 73.0575666,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "Haleem Ghar",
+        "name:en": "Haleem Ghar"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5045937521,
+      "lat": 33.7155579,
+      "lon": 73.0682698,
+      "tags": {
+        "name": "Tehzeeb Bakers Main Branch",
+        "shop": "bakery"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5091767321,
+      "lat": 33.708841,
+      "lon": 73.0635303,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:street": "اسٹریٹ 8",
+        "name": "امیر مارکیٹ",
+        "name:en": "Amir Market",
+        "name:ur": "امیر مارکیٹ",
+        "shop": "supermarket"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5143249421,
+      "lat": 33.7240521,
+      "lon": 73.063299,
+      "tags": {
+        "amenity": "cafe",
+        "name": "Bauuz",
+        "name:en": "Bauuz"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5165252844,
+      "lat": 33.73241,
+      "lon": 73.0868684,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:housenumber": "Marriott Hotel",
+        "addr:street": "Service Road West G5;Service Road West F5",
+        "amenity": "restaurant",
+        "name": "Royal Elephant Thai Restaurant"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5165252850,
+      "lat": 33.70771,
+      "lon": 73.0493941,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "amenity": "fast_food",
+        "brand": "مکڈونلڈز",
+        "brand:ar": "مكدونالدز",
+        "brand:de": "McDonald’s",
+        "brand:en": "McDonald's",
+        "brand:fa": "مکدونالدز",
+        "brand:pnb": "میکڈونلڈز",
+        "brand:ps": "مکډونالډز",
+        "brand:ur": "مکڈونلڈز",
+        "brand:wikidata": "Q38076",
+        "brand:wikipedia": "ur:مکڈونلڈز",
+        "brand:wikipedia:ar": "مكدونالدز",
+        "brand:wikipedia:fa": "مکدونالدز",
+        "brand:wikipedia:pnb": "میکڈونلڈز",
+        "brand:wikipedia:ps": "مکډونالډز",
+        "brand:wikipedia:ur": "مکڈونلڈز",
+        "cuisine": "burger",
+        "name": "مکڈونلڈز",
+        "name:ar": "مكدونالدز",
+        "name:de": "McDonald’s",
+        "name:en": "McDonald's",
+        "name:fa": "مکدونالدز",
+        "name:pnb": "میکڈونلڈز",
+        "name:ps": "مکډونالډز",
+        "name:ur": "مکڈونلڈز",
+        "takeaway": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5286104521,
+      "lat": 33.7231023,
+      "lon": 73.0599981,
+      "tags": {
+        "addr:street": "Shop # 4, Union Gold Mall, Opposite Flower Market, College Road F7 Markaz Islamabad",
+        "amenity": "cafe",
+        "cuisine": "tea;samosa;pakora;coffee",
+        "internet_access": "yes",
+        "internet_access:fee": "no",
+        "name": "Chai O'Clock",
+        "opening_hours": "Mo-Su 12:00-02:00",
+        "outdoor_seating": "yes",
+        "phone": "0518358390",
+        "website": "https://www.instagram.com/chaioclock.pk"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5462692221,
+      "lat": 33.7239132,
+      "lon": 73.0733636,
+      "tags": {
+        "amenity": "fast_food",
+        "name": "Bangali samosa",
+        "name:en": "Bangali samosa"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5531236122,
+      "lat": 33.7123089,
+      "lon": 73.0526834,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:unit": "Shop No. 2",
+        "amenity": "restaurant",
+        "facebook": "https://www.facebook.com/pizzashopfriedchick/",
+        "name": "Pizza Shop & Fried Chicken"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6178448886,
+      "lat": 33.7089655,
+      "lon": 73.0554701,
+      "tags": {
+        "amenity": "pharmacy",
+        "name": "Shaheen Chemist"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6445674896,
+      "lat": 33.7376626,
+      "lon": 73.0491446,
+      "tags": {
+        "amenity": "cafe",
+        "name": "The Monkey Spot"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6577068257,
+      "lat": 33.7205459,
+      "lon": 73.0572707,
+      "tags": {
+        "amenity": "restaurant",
+        "contact:facebook": "https://www.facebook.com/pages/category/Burger-Restaurant/Burgers-etc-313194559267320/",
+        "cuisine": "burger",
+        "name": "Burgers etc."
+      }
+    },
+    {
+      "type": "node",
+      "id": 7086365786,
+      "lat": 33.7153006,
+      "lon": 73.0862297,
+      "tags": {
+        "amenity": "fast_food",
+        "name": "Melody Market"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8037979606,
+      "lat": 33.7296326,
+      "lon": 73.0763698,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:housenumber": "Block E, Super Market, F-6 Markaz",
+        "addr:street": "School Road",
+        "amenity": "restaurant",
+        "cuisine": "pizza",
+        "diet:halal": "yes",
+        "name": "The Pizza Guys",
+        "phone": "+923107711177",
+        "website": "https://thepizzaguys.pk/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8408647827,
+      "lat": 33.7199127,
+      "lon": 73.073886,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:housenumber": "Shery's Gluten Free",
+        "addr:postcode": "44000",
+        "addr:street": "beverly centre, Jinnah Avenue, F6/1, Blue Area",
+        "bakery": "shery's Gluten Free",
+        "diet:gluten_free": "yes",
+        "name": "Shery's Gluten Free",
+        "opening_hours": "24/7",
+        "operator": "Shehryar",
+        "payment:cash": "yes",
+        "payment:credit_cards": "yes",
+        "payment:debit_cards": "yes",
+        "payment:mastercard": "yes",
+        "payment:visa": "yes",
+        "phone": "+92518892000",
+        "shop": "bakery",
+        "website": "https://www.sherysglutenfree.com/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8447857162,
+      "lat": 33.7215987,
+      "lon": 73.0577005,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:postcode": "44000",
+        "addr:street": "کالج روڈ",
+        "amenity": "cafe",
+        "bar": "yes",
+        "capacity": "100",
+        "cuisine": "steak_house;vietnamese;international;seafood;fish_and_chips;ice_cream;french;asian;chicken;mexican;sandwich;coffee_shop;burger;regional",
+        "delivery": "yes",
+        "email": "heavymuamlat@gmail.com",
+        "internet_access": "wlan",
+        "internet_access:fee": "customers",
+        "internet_access:ssid": "Heavy MuaMLaT",
+        "name": "Heavy MuaMLaT",
+        "opening_hours": "Mo-Su 11:00-01:00",
+        "outdoor_seating": "yes",
+        "phone": "+923005109495",
+        "reservation": "yes",
+        "smoking": "outside",
+        "takeaway": "yes",
+        "website": "https://heavymuamlat.com"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8539749217,
+      "lat": 33.7108709,
+      "lon": 73.0393894,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "Butt Kerhai  Tikka F-8 Markaz"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8729256166,
+      "lat": 33.7229203,
+      "lon": 73.0593075,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:housenumber": "Plot # 13/A",
+        "addr:postcode": "44000",
+        "addr:street": "کالج روڈ",
+        "amenity": "restaurant",
+        "cuisine": "burger;coffee_shop;pizza;ice_cream",
+        "diet:gluten_free": "yes",
+        "name": "Five Diner",
+        "opening_hours": "Mo-Su 12:00-02:00",
+        "phone": "+92 51 2804000",
+        "website": "https://fivediner.com/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8956156107,
+      "lat": 33.7293842,
+      "lon": 73.0758828,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:housenumber": "Near Alfalah Bank",
+        "addr:postcode": "44000",
+        "addr:street": "f6 super market",
+        "amenity": "cafe",
+        "cuisine": "burger;juice;boti;Shakes;Naan;Tea;Special_Tea",
+        "internet_access": "yes",
+        "internet_access:fee": "no",
+        "internet_access:ssid": "Naan Dhaaba",
+        "name": "Naan Dhaaba F6",
+        "outdoor_seating": "yes",
+        "phone": "03432226226",
+        "website": "https://www.facebook.com/naandhaaba/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 8971548114,
+      "lat": 33.7211881,
+      "lon": 73.0589141,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "Fredrigo's Pizza"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9037379862,
+      "lat": 33.7301309,
+      "lon": 73.0766622,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:postcode": "44000",
+        "addr:street": "Block F, 2nd Floor, F-6 Markaz",
+        "amenity": "cafe",
+        "cuisine": "pizza;coffee_shop;sandwich;chicken;fish_and_chips;steak_house",
+        "internet_access": "yes",
+        "internet_access:fee": "no",
+        "internet_access:ssid": "Cafe Sierra",
+        "name": "Cafe Sierra",
+        "outdoor_seating": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9081212214,
+      "lat": 33.722192,
+      "lon": 73.0842527,
+      "tags": {
+        "name": "G7 Sitara Market",
+        "shop": "supermarket"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10548574385,
+      "lat": 33.7355212,
+      "lon": 73.078235,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:housenumber": "Unit 4, Kohsar Market",
+        "addr:postcode": "44000",
+        "addr:street": "F-6/3",
+        "amenity": "restaurant",
+        "cuisine": "italian;thai",
+        "diet:halal": "yes",
+        "name": "Tuscany Courtyard",
+        "opening_hours": "Mo-Su 11:00-23:00"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10656450781,
+      "lat": 33.7306203,
+      "lon": 73.079258,
+      "tags": {
+        "addr:housenumber": "1",
+        "addr:street": "Agha Khan Road",
+        "amenity": "restaurant",
+        "contact:facebook": "https://www.facebook.com/ccwIslamabad/",
+        "name": "Chop Chop Wok",
+        "opening_hours": "Su-Th 12:00-00:00; Fr,Sa 12:00-01:00",
+        "phone": "+92 51 8734019",
+        "website": "https://www.chopchopwok.pk"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10749307467,
+      "lat": 33.72178,
+      "lon": 73.0588734,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "Planc"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10779812365,
+      "lat": 33.7212312,
+      "lon": 73.0587079,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "Kim Mug"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10779832738,
+      "lat": 33.7261224,
+      "lon": 73.0579042,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "CCC Club Grill Central"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10788278618,
+      "lat": 33.7273073,
+      "lon": 73.0478038,
+      "tags": {
+        "amenity": "cafe",
+        "cuisine": "coffee_shop",
+        "name": "Brew"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11065390293,
+      "lat": 33.7099675,
+      "lon": 73.0571947,
+      "tags": {
+        "amenity": "fast_food",
+        "name": "Kitchen Care"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11065390294,
+      "lat": 33.7102435,
+      "lon": 73.0577235,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "Haleem Ghar"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11139158405,
+      "lat": 33.7296699,
+      "lon": 73.0770447,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "The Smokey Cauldron",
+        "website": "https://instagram.com/skolaniya"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11159573405,
+      "lat": 33.7234527,
+      "lon": 73.0587904,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "Smokey cheese",
+        "website": "https://instagram.com/skolaniya"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11822073702,
+      "lat": 33.7213477,
+      "lon": 73.0572843,
+      "tags": {
+        "name": "Huma Jewellers",
+        "phone": "+92512748836",
+        "shop": "supermarket"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12390362177,
+      "lat": 33.7213141,
+      "lon": 73.0509816,
+      "tags": {
+        "addr:city": "Islamabad",
+        "addr:housenumber": "Rana Market, F-7/2",
+        "addr:postcode": "44000",
+        "addr:street": "اسٹریٹ 16",
+        "air_conditioning": "yes",
+        "amenity": "cafe",
+        "bar": "yes",
+        "cuisine": "coffee_shop;burger;sandwich;pizza;steak_house;fish_and_chips;tea",
+        "internet_access": "yes",
+        "internet_access:fee": "no",
+        "name": "TreeHouse Cafe",
+        "opening_hours": "24/7",
+        "outdoor_seating": "yes",
+        "phone": "+923331529746",
+        "smoking": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12540999101,
+      "lat": 33.7273855,
+      "lon": 73.047874,
+      "tags": {
+        "amenity": "ice_cream",
+        "name": "Suga Rush"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12652913124,
+      "lat": 33.7300793,
+      "lon": 73.076954,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:housenumber": "Block C, F6",
+        "addr:postcode": "44000",
+        "addr:street": "School Road",
+        "air_conditioning": "yes",
+        "amenity": "restaurant",
+        "cuisine": "pakistani;regional",
+        "diet:halal": "yes",
+        "name": "Aanch Restaurant",
+        "opening_hours": "Mo-Su 12:00-00:00",
+        "phone": "+923305377937",
+        "website": "https://aanch.pk/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12754253201,
+      "lat": 33.7110292,
+      "lon": 73.0382394,
+      "tags": {
+        "addr:housenumber": "Block 2C",
+        "addr:street": "Johar Road",
+        "amenity": "restaurant",
+        "name": "Noorani Restaurant",
+        "phone": "0346 0112174"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12754261801,
+      "lat": 33.7191494,
+      "lon": 73.0552913,
+      "tags": {
+        "addr:street": "Bhitai Road",
+        "amenity": "fast_food",
+        "internet_access": "wlan",
+        "name": "Cheezious Old F-7",
+        "opening_hours": "Mo-Su 11:00-03:00",
+        "website": "http://cheezious.com"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12754270801,
+      "lat": 33.7194494,
+      "lon": 73.0527775,
+      "tags": {
+        "addr:street": "کالج روڈ",
+        "amenity": "ice_cream",
+        "name": "Churn Station",
+        "opening_hours": "Mo-Su 12:00-03:00"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13295513206,
+      "lat": 33.7190436,
+      "lon": 73.054226,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:housenumber": "No. 15, The Townhouse Square",
+        "addr:postcode": "44000",
+        "addr:street": "کالج روڈ",
+        "amenity": "restaurant",
+        "name": "The Townhouse Hotel islamabad",
+        "opening_hours": "24/7",
+        "phone": "+92 51 111 888 885",
+        "website": "https://l.facebook.com/l.php?u=https%3A%2F%2Fthetownhouse.pk%2F%3Ffbclid%3DIwZXh0bgNhZW0CMTAAYnJpZBExb3ZJaWMwaEVhdXRMTWw5YnNydGMGYXBwX2lkEDIyMjAzOTE3ODgyMDA4OTIAAR4yOes66zCGcgSOWTxKZC_2Og0nIPSaqTOTgksZ0r8KwpZgmcwAnpiJylJKZA_aem_b9dNePXzGxyXCRDHth2Myg&h=AT"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13307814607,
+      "lat": 33.7107073,
+      "lon": 73.0586327,
+      "tags": {
+        "check_date": "2025-11-16",
+        "name": "Loafology",
+        "shop": "bakery"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13358961515,
+      "lat": 33.7203824,
+      "lon": 73.056982,
+      "tags": {
+        "amenity": "cafe",
+        "brand": "Kung Fu Tea",
+        "brand:wikidata": "Q66023886",
+        "check_date": "2025-12-07",
+        "cuisine": "bubble_tea",
+        "internet_access": "wlan",
+        "internet_access:fee": "customers",
+        "name": "Kung Fu Tea",
+        "outdoor_seating": "yes",
+        "payment:cash": "yes",
+        "payment:credit_cards": "yes",
+        "payment:debit_cards": "yes",
+        "takeaway": "yes",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13358961517,
+      "lat": 33.7202008,
+      "lon": 73.056753,
+      "tags": {
+        "amenity": "restaurant",
+        "check_date": "2025-12-07",
+        "name": "Khyber Shinwari"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13358961518,
+      "lat": 33.7202324,
+      "lon": 73.0568119,
+      "tags": {
+        "amenity": "restaurant",
+        "check_date": "2025-12-07",
+        "cuisine": "chinese",
+        "name": "Lanzhou Beef Noodles"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13358961519,
+      "lat": 33.7201399,
+      "lon": 73.05681,
+      "tags": {
+        "amenity": "restaurant",
+        "check_date": "2025-12-07",
+        "diet:halal": "yes",
+        "level": "1",
+        "name": "Yakul Mandi (Arabian Restaurant)"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13358989470,
+      "lat": 33.7204231,
+      "lon": 73.0564661,
+      "tags": {
+        "amenity": "fast_food",
+        "check_date": "2025-12-07",
+        "name": "Sooper Scooperz"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13359016886,
+      "lat": 33.7317162,
+      "lon": 73.0792218,
+      "tags": {
+        "addr:floor": "G",
+        "amenity": "cafe",
+        "brand": "The Coffee Bean & Tea Leaf",
+        "brand:wikidata": "Q1141384",
+        "check_date": "2025-12-07",
+        "cuisine": "coffee_shop",
+        "name": "The Coffee Bean & Tea Leaf",
+        "takeaway": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13359016887,
+      "lat": 33.7315753,
+      "lon": 73.0793693,
+      "tags": {
+        "addr:floor": "G",
+        "amenity": "cafe",
+        "check_date": "2025-12-07",
+        "name": "Tayto Cafe"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13359016889,
+      "lat": 33.7316871,
+      "lon": 73.0792855,
+      "tags": {
+        "amenity": "restaurant",
+        "check_date": "2025-12-07",
+        "cuisine": "japanese",
+        "level": "1",
+        "name": "GAIA"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13506342358,
+      "lat": 33.7138688,
+      "lon": 73.0655161,
+      "tags": {
+        "amenity": "cafe",
+        "name": "The Roarworks",
+        "website": "https://theroarworks.com/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13511479927,
+      "lat": 33.7122193,
+      "lon": 73.0927224,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:housenumber": "G-6/4",
+        "addr:street": "Street 54",
+        "name": "Hamza Tuck Shop",
+        "shop": "supermarket"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13513643095,
+      "lat": 33.729824,
+      "lon": 73.0776879,
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:housenumber": "Plot No. 6",
+        "addr:postcode": "44000",
+        "addr:street": ",Super Market, Block B, Agha Khan Rd, F-6 Markaz F 6 Markaz F-6, Islamabad, , Pakistan",
+        "amenity": "cafe",
+        "branch": "Coffee Company",
+        "brand": "Second Cup",
+        "brand:wikidata": "Q862180",
+        "cuisine": "coffee_shop",
+        "name": "Second Cup",
+        "opening_hours": "Mo-Su 08:00-1:00",
+        "phone": "0512726522",
+        "takeaway": "yes",
+        "website": "https://secondcup.pk/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13521102901,
+      "lat": 33.7204206,
+      "lon": 73.0548085,
+      "tags": {
+        "amenity": "cafe",
+        "cuisine": "coffee_shop",
+        "name": "Coffeemistry"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13621148789,
+      "lat": 33.7359982,
+      "lon": 73.0786976,
+      "tags": {
+        "amenity": "cafe",
+        "cuisine": "pizza;coffee_shop;regional;burger;chinese;italian;sandwich;chicken;japanese;kebab;indian;noodle;tea",
+        "name": "Yara - Restaurant, Cafe & Hookah Lounge",
+        "opening_hours": "24/7",
+        "phone": "03091119272"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13835124602,
+      "lat": 33.7103762,
+      "lon": 73.0580096,
+      "tags": {
+        "addr:street": "80, Block - E, Shop # 3A, Ground Floor, Blue Area",
+        "amenity": "fast_food",
+        "name": "Wrap Lab Food",
+        "opening_hours": "Mo-Su 11:00-23:00"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14021328136,
+      "lat": 33.7050039,
+      "lon": 73.0680172,
+      "tags": {
+        "addr:street": "Sachal Sarmast Road (G7)",
+        "name": "Shireen Corner Sweets & Bakers",
+        "shop": "bakery"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14021328139,
+      "lat": 33.7051958,
+      "lon": 73.0678906,
+      "tags": {
+        "addr:street": "Sachal Sarmast Road (G7)",
+        "amenity": "restaurant",
+        "cuisine": "burger;shawarma",
+        "diet:halal": "yes",
+        "name": "KPK Shawarma"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14021328141,
+      "lat": 33.7051404,
+      "lon": 73.0679238,
+      "tags": {
+        "amenity": "restaurant",
+        "cuisine": "burger;shawarma",
+        "diet:halal": "yes",
+        "name": "khan Burger point"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14021328143,
+      "lat": 33.7052886,
+      "lon": 73.0678128,
+      "tags": {
+        "addr:street": "Sachal Sarmast Road (G7)",
+        "amenity": "restaurant",
+        "cuisine": "burger;pizza;shawarma;soup",
+        "diet:halal": "yes",
+        "name": "Khao Piyo"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14021328144,
+      "lat": 33.705352,
+      "lon": 73.0677731,
+      "tags": {
+        "addr:street": "Sachal Sarmast Road (G7)",
+        "amenity": "restaurant",
+        "cuisine": "burger;chicken;shawarma",
+        "diet:halal": "yes",
+        "name": "S.N.M Burger Point"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14021328145,
+      "lat": 33.7050449,
+      "lon": 73.0681175,
+      "tags": {
+        "addr:street": "Sachal Sarmast Road (G7)",
+        "amenity": "restaurant",
+        "cuisine": "chicken",
+        "diet:halal": "yes",
+        "name": "Sitara BBQ Spot"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14021328151,
+      "lat": 33.7053368,
+      "lon": 73.0681851,
+      "tags": {
+        "addr:street": "Sachal Sarmast Road (G7)",
+        "amenity": "restaurant",
+        "name": "Eat Tandoori"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14174828101,
+      "lat": 33.731087,
+      "lon": 73.069624,
+      "tags": {
+        "addr:housenumber": "10",
+        "addr:street": "Street 25A",
+        "amenity": "restaurant",
+        "name": "Rina's kitchenette",
+        "opening_hours": "Mo-Su 08:00-01:00",
+        "website": "http://rinas.pk"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14436318302,
+      "lat": 33.7194825,
+      "lon": 73.0528495,
+      "tags": {
+        "amenity": "restaurant",
+        "name": "Pizza"
+      }
+    },
+    {
+      "type": "way",
+      "id": 144599501,
+      "center": {
+        "lat": 33.7137265,
+        "lon": 73.0721379
+      },
+      "tags": {
+        "name": "Golden Market",
+        "shop": "supermarket"
+      }
+    },
+    {
+      "type": "way",
+      "id": 158533809,
+      "center": {
+        "lat": 33.7043539,
+        "lon": 73.0715415
+      },
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Rehman Baba Road",
+        "amenity": "marketplace",
+        "name": "Libra market"
+      }
+    },
+    {
+      "type": "way",
+      "id": 158533819,
+      "center": {
+        "lat": 33.7039288,
+        "lon": 73.0715951
+      },
+      "tags": {
+        "amenity": "marketplace",
+        "name": "WholeSale Market"
+      }
+    },
+    {
+      "type": "way",
+      "id": 158535063,
+      "center": {
+        "lat": 33.7062695,
+        "lon": 73.0685974
+      },
+      "tags": {
+        "amenity": "marketplace",
+        "name": "Sitara Market"
+      }
+    },
+    {
+      "type": "way",
+      "id": 158535596,
+      "center": {
+        "lat": 33.7071621,
+        "lon": 73.0730757
+      },
+      "tags": {
+        "amenity": "marketplace",
+        "name": "Gool Market"
+      }
+    },
+    {
+      "type": "way",
+      "id": 159364882,
+      "center": {
+        "lat": 33.7116233,
+        "lon": 73.0882767
+      },
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "Muncipal Road",
+        "amenity": "marketplace",
+        "name": "Weekly Market"
+      }
+    },
+    {
+      "type": "way",
+      "id": 244846765,
+      "center": {
+        "lat": 33.7174383,
+        "lon": 73.084986
+      },
+      "tags": {
+        "amenity": "restaurant",
+        "building": "yes",
+        "is_in": "Melody Market, G-6, Islamabad",
+        "name": "Food Street"
+      }
+    },
+    {
+      "type": "way",
+      "id": 244848174,
+      "center": {
+        "lat": 33.7159319,
+        "lon": 73.0855737
+      },
+      "tags": {
+        "amenity": "marketplace",
+        "name": "Melody Market"
+      }
+    },
+    {
+      "type": "way",
+      "id": 263789569,
+      "center": {
+        "lat": 33.7063395,
+        "lon": 73.0861558
+      },
+      "tags": {
+        "addr:street": "Muncipal Road",
+        "name": "Aabpara Market",
+        "shop": "supermarket"
+      }
+    },
+    {
+      "type": "way",
+      "id": 377262988,
+      "center": {
+        "lat": 33.7117864,
+        "lon": 73.0389806
+      },
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:city:ar": "إسلام آباد",
+        "addr:city:en": "Islamabad",
+        "addr:city:ks": "اِسلام آبادٖ",
+        "addr:city:pnb": "اسلام آباد",
+        "addr:city:ps": "اسلام آباد",
+        "addr:city:sd": "اسلام آباد",
+        "addr:city:ur": "اسلام آباد",
+        "addr:street": "F-8 Markaz",
+        "amenity": "cafe",
+        "building": "yes",
+        "cuisine": "regional",
+        "internet_access": "no",
+        "name": "Habibi Resturant",
+        "opening_hours": "11:00-00:00",
+        "smoking": "no"
+      }
+    },
+    {
+      "type": "way",
+      "id": 556815482,
+      "center": {
+        "lat": 33.7214562,
+        "lon": 73.0518561
+      },
+      "tags": {
+        "building": "yes",
+        "name": "QB",
+        "shop": "supermarket"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1419430245,
+      "center": {
+        "lat": 33.7003487,
+        "lon": 73.0543048
+      },
+      "tags": {
+        "addr:city": "اسلام آباد",
+        "addr:street": "G8 Markaz Road",
+        "amenity": "cafe",
+        "building": "service",
+        "description": "BetPro offers top-tier sports betting with real-time odds, secure transactions, and a wide range of sports options. Enjoy live betting, expert insights\nfor futher info visit our website : https://betproexch1.com",
+        "internet_access": "yes",
+        "internet_access:fee": "no",
+        "name": "Shabbir Bpexch Id dealer",
+        "opening_hours": "24/7",
+        "outdoor_seating": "yes",
+        "website": "https://betproexch1.com"
+      }
+    }
+  ]
+}
