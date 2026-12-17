@@ -250,7 +250,7 @@ place_id,place_name,latitude,longitude,node_id,place_type,nearest_distance_km
 249,Hamza Tuck Shop,33.7122193,73.0927224,253182003,supermarket,0.0294
 250,Second Cup,33.729824,73.0776879,1094047059,cafe,0.0266
 251,Coffeemistry,33.7204206,73.0548085,5316749932,cafe,0.0324
-252,"Yara - Restaurant, Cafe & Hookah Lounge",33.7359982,73.0786976,5367643470,cafe,0.0179
+252,Yara - Restaurant Cafe & Hookah Lounge,33.7359982,73.0786976,5367643470,cafe,0.0179
 253,Wrap Lab Food,33.7103762,73.0580096,10769703096,fast_food,0.0254
 254,Shireen Corner Sweets & Bakers,33.7050039,73.0680172,1707168926,bakery,0.0206
 255,KPK Shawarma,33.7051958,73.0678906,257420929,restaurant,0.0305
