@@ -1,0 +1,269 @@
+
+#ifndef GRAPH_H
+#define GRAPH_H
+
+#include <string>
+#include <iostream>
+using namespace std;
+
+
+struct Node{
+    int vertex;
+    double distanceKm;
+    double travelTimeMin;
+    Node* next = NULL;
+
+    Node(int v, double d, double t){
+        vertex = v;
+        distanceKm = d;
+        travelTimeMin = t;
+    }
+};
+
+
+struct RoadNode
+{
+    long long id;
+    double latitude;
+    double longitude;
+};
+
+struct Place
+{
+    int placeID;
+    string name;
+    double latitude;
+    double longitude;
+    long long nodeID;
+    string type;
+    double nearestDistance;
+};
+
+class Graph
+{
+    int V;
+    Node** head;
+
+public:
+
+    // Constructor
+    Graph(int vertices)
+    {
+        V = vertices;
+
+        head = new Node*[V];
+
+        for (int i = 0; i < V; i++)
+        {
+            head[i] = NULL;
+        }
+    }
+
+    // Add edge
+    void addDirectedEdge(int u, int v,double distance,double travelTime){
+    Node* newNode = new Node(v, distance, travelTime);
+
+    newNode->next = head[u];
+    head[u] = newNode;
+    }
+
+
+    // Display adjacency list
+    void display()
+    {
+        for (int i = 0; i < V; i++)
+        {
+            cout << i << " -> ";
+
+            Node* temp = head[i];
+
+            while (temp != NULL)
+            {
+                cout << "(" << temp->vertex<< ", " << temp->distanceKm << " km, " << temp->travelTimeMin << " min) -> ";
+
+                temp = temp->next;
+            }
+
+            cout << "NULL" << endl;
+        }
+    }
+
+    void displayNode(int index)
+    {
+    if (index < 0 || index >= V)
+    {
+        cout << "Invalid node index!" << endl;
+        return;
+    }
+
+    cout << "\nNode " << index << " -> ";
+
+    Node* temp = head[index];
+
+    while (temp != NULL)
+    {
+        cout << "(" << temp->vertex<< ", " << temp->distanceKm << " km"<< ", " << temp->travelTimeMin << " min) -> ";
+        temp = temp->next;
+    }
+
+    cout << "NULL" << endl;
+    }
+
+    double dijkstra(int source, int destination, bool useTime, bool showRoute = true)
+    {
+        const double INF = 1e18;
+
+        // Validate source and destination
+        if (source < 0 || source >= V ||
+            destination < 0 || destination >= V)
+        {
+            if (showRoute)
+                cout << "Invalid source or destination!" << endl;
+
+            return INF;
+        }
+
+        double* dist = new double[V];
+        int* parent = new int[V];
+        bool* visited = new bool[V];
+
+        // Initialize arrays
+        for (int i = 0; i < V; i++)
+        {
+            dist[i] = INF;
+            parent[i] = -1;
+            visited[i] = false;
+        }
+
+        dist[source] = 0;
+
+        // Dijkstra's Algorithm
+        for (int count = 0; count < V; count++)
+        {
+            int u = -1;
+            double minimum = INF;
+
+            // Find minimum-distance unvisited vertex
+            for (int i = 0; i < V; i++)
+            {
+                if (!visited[i] && dist[i] < minimum)
+                {
+                    minimum = dist[i];
+                    u = i;
+                }
+            }
+
+            if (u == -1)
+                break;
+
+            visited[u] = true;
+
+            if (u == destination)
+                break;
+
+            Node* temp = head[u];
+
+            while (temp != NULL)
+            {
+                int v = temp->vertex;
+
+                double weight;
+
+                if (useTime)
+                    weight = temp->travelTimeMin;
+                else
+                    weight = temp->distanceKm;
+
+                if (!visited[v] && dist[u] + weight < dist[v])
+                {
+                    dist[v] = dist[u] + weight;
+                    parent[v] = u;
+                }
+
+                temp = temp->next;
+            }
+        }
+
+        double answer = dist[destination];
+
+        // Check if destination is unreachable
+        if (answer == INF)
+        {
+            if (showRoute)
+                cout << "No path exists!" << endl;
+        }
+        else if (showRoute)
+        {
+            // Display result
+            if (useTime)
+                cout << "Estimated Travel Time: " << answer << " minutes" << endl;
+            else
+                cout << "Shortest Distance: " << answer << " km" << endl;
+
+            // Reconstruct route
+            int* path = new int[V];
+            int pathSize = 0;
+
+            int current = destination;
+
+            while (current != -1)
+            {
+                path[pathSize++] = current;
+                current = parent[current];
+            }
+
+            cout << "Route: ";
+
+            for (int i = pathSize - 1; i >= 0; i--)
+            {
+                cout << path[i];
+
+                if (i > 0)
+                    cout << " -> ";
+            }
+
+            cout << endl;
+
+            delete[] path;
+        }
+
+        // Free memory
+        delete[] dist;
+        delete[] parent;
+        delete[] visited;
+
+        return answer;
+    }
+
+
+    
+
+    // Destructor
+    ~Graph()
+    {
+        for (int i = 0; i < V; i++)
+        {
+            Node* temp = head[i];
+
+            while (temp != NULL)
+            {
+                Node* del = temp;
+                temp = temp->next;
+                delete del;
+            }
+        }
+
+        delete[] head;
+    }
+};
+
+
+// Function declarations
+int loadNodes(RoadNode*& nodes);
+int loadPlaces(Place*& places);
+string toLowerCase(string str);
+int findPlace(Place* places, int totalPlaces, string searchName);
+int findNodeIndex(RoadNode* nodes, int totalNodes, long long id);
+void loadRoads(Graph& graph, RoadNode* nodes, int totalNodes);
+
+#endif

@@ -1,14 +1,8 @@
+#include "Order.h"
 #include <iostream>
 using namespace std;
 
-//1.Order Structure
-struct Order{
-    int orderID;
-    long long pickupLocation;
-    long long dropoffLocation;
-    int priority;
-    string status;
-};
+//1.Order Structure in the Order.h
 
 //2.Circular Queue Implementation
 //enque, dequeue, displayOrders functions
@@ -58,9 +52,7 @@ void displayOrders(){
     int i = front;
 
    while(true){
-        cout << "Order ID: " << orders[i].orderID << ", Pickup Location: " << orders[i].pickupLocation 
-             << ", Dropoff Location: " << orders[i].dropoffLocation << ", Priority: " << orders[i].priority 
-             << ", Status: " << orders[i].status << endl;
+        cout << "Order ID: " << orders[i].orderID << ", Pickup Location: " << orders[i].pickupLocation  << ", Dropoff Location: " << orders[i].dropoffLocation << ", Priority: " << orders[i].priority << ", Status: " << orders[i].status << endl;
 
         if(i == rear){
             break;
