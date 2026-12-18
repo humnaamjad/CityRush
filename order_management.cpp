@@ -52,7 +52,7 @@ void displayOrders(){
     int i = front;
 
    while(true){
-        cout << "Order ID: " << orders[i].orderID << ", Pickup Location: " << orders[i].pickupLocation  << ", Dropoff Location: " << orders[i].dropoffLocation << ", Priority: " << orders[i].priority << ", Status: " << orders[i].status << endl;
+        cout << "Order ID: " << orders[i].orderID << ", Pickup Location: " << orders[i].pickupLocation  << ", Dropoff Location: " << orders[i].dropoffLocation << ", Priority: " << orders[i].priority << ", Status: " << orders[i].status << ", Assigned Vehicle: " << orders[i].assignedVehicleID << endl;
 
         if(i == rear){
             break;
@@ -136,21 +136,92 @@ void removeMaxHeap(){
 const int TABLE_SIZE = 211; // Using a prime number for better distribution
 const int MAX_PROBES = 106; // Half of TABLE_SIZE to avoid infinite loops
 Order hashTable[TABLE_SIZE]; 
-bool isOccupied[TABLE_SIZE] = {false};
+int status[TABLE_SIZE] = {0};  //- 0 = Empty (never occupied), 1 = Occupied, 2 = Deleted (tombstone)
 
-void insertHashTable(Order order){
-    int index = order.orderID % TABLE_SIZE;
-    int i = 0; //probe counter
+Order* findOrderByID(int orderID){
+    int index = orderID % TABLE_SIZE;
+    int i = 0;
 
     while(i < MAX_PROBES){
-        int newIndex = (index + i*i) % TABLE_SIZE; //Quadratic probing for collision resolution
-        if(!isOccupied[newIndex]){
-            hashTable[newIndex] = order;
-            isOccupied[newIndex] = true;
-            return;
+        int newIndex = (index + i*i) % TABLE_SIZE;
+
+        if(status[newIndex] == 0){
+            return NULL;
         }
+
+        if(status[newIndex] == 1 && hashTable[newIndex].orderID == orderID){
+            return &hashTable[newIndex];
+        }
+
         i++;
     }
+
+    return NULL;
+}
+
+void updateOrderCopies(Order order){
+
+    // Update Circular Queue
+    if(front != -1){
+        int i = front;
+
+        while(true){
+            if(orders[i].orderID == order.orderID){
+                orders[i] = order;
+            }
+
+            if(i == rear){
+                break;
+            }
+
+            i = (i + 1) % SIZE;
+        }
+    }
+
+    // Update Max Heap
+    for(int i = 0; i < heapSize; i++){
+        if(heap[i].orderID == order.orderID){
+            heap[i] = order;
+        }
+    }
+}
+
+void insertHashTable(Order order){
+    if(findOrderByID(order.orderID) != NULL){
+        cout << "Order already exists in hash table!" << endl;
+        return;
+    }
+
+    int index = order.orderID % TABLE_SIZE;
+    int firstDeleted = -1;
+    int i = 0;
+
+    while(i < MAX_PROBES){
+        int newIndex = (index + i*i) % TABLE_SIZE;
+
+        if(status[newIndex] == 2 && firstDeleted == -1){
+            firstDeleted = newIndex;
+        }
+
+        if(status[newIndex] == 0){
+            if(firstDeleted != -1){
+                newIndex = firstDeleted;
+            }
+
+            hashTable[newIndex] = order;
+            status[newIndex] = 1;
+            return;
+        }
+
+        i++;
+    }
+
+    if(firstDeleted != -1){
+        hashTable[firstDeleted] = order;
+        status[firstDeleted] = 1;
+        return;
+    }
+
     cout << "Hash Table is full. Cannot add more orders." << endl;
 }
 
@@ -160,10 +231,15 @@ void searchHashTable(int orderID){
 
     while(i < MAX_PROBES){
         int newIndex = (index + i*i) % TABLE_SIZE; //Quadratic probing for collision resolution
-        if(isOccupied[newIndex] && hashTable[newIndex].orderID == orderID){
+
+        if(status[newIndex] == 0){
+            break; //Stop if slot was never occupied, meaning the order isn't in the table
+        }
+
+        if(status[newIndex] == 1 && hashTable[newIndex].orderID == orderID){
             cout << "Order Found: " << hashTable[newIndex].orderID << ", Pickup Location: " << hashTable[newIndex].pickupLocation 
                  << ", Dropoff Location: " << hashTable[newIndex].dropoffLocation << ", Priority: " << hashTable[newIndex].priority 
-                 << ", Status: " << hashTable[newIndex].status << endl;
+                 << ", Status: " << hashTable[newIndex].status << ", Assigned Vehicle: " << hashTable[newIndex].assignedVehicleID << endl;
             return;
         }
         i++;
@@ -173,65 +249,74 @@ void searchHashTable(int orderID){
 
 void deleteHashTable(int orderID){
     int index = orderID % TABLE_SIZE;
-    int i = 0; //probe counter
+    int i = 0;
 
     while(i < MAX_PROBES){
-        int newIndex = (index + i*i) % TABLE_SIZE; //Quadratic probing for collision resolution
-        if(isOccupied[newIndex] && hashTable[newIndex].orderID == orderID){
-            isOccupied[newIndex] = false; // Mark as deleted
+        int newIndex = (index + i*i) % TABLE_SIZE;
+
+        if(status[newIndex] == 0){
+            cout << "Order with ID " << orderID << " not found in hash table." << endl;
+            return;
+        }
+
+        if(status[newIndex] == 1 && hashTable[newIndex].orderID == orderID){
+            status[newIndex] = 2;
             cout << "Order with ID " << orderID << " deleted from hash table." << endl;
             return;
         }
+
         i++;
     }
+
     cout << "Order with ID " << orderID << " not found in hash table." << endl;
 }
 
 void displayHashTable(){
     cout << "Hash Table Contents:" << endl;
     for(int i = 0; i < TABLE_SIZE; i++){
-        if(isOccupied[i]){
+        if(status[i] == 1){
             cout << "Index: " << i << ", Order ID: " << hashTable[i].orderID 
                  << ", Pickup Location: " << hashTable[i].pickupLocation 
                  << ", Dropoff Location: " << hashTable[i].dropoffLocation 
                  << ", Priority: " << hashTable[i].priority 
-                 << ", Status: " << hashTable[i].status << endl;
+                 << ", Status: " << hashTable[i].status
+                 << ", Assigned Vehicle: " << hashTable[i].assignedVehicleID << endl;
         }
     }
 }
 
-int main(){
-    Order o1 = {101, 100, 200, 1, "Pending"};
-    Order o2 = {312, 300, 400, 3, "Pending"};
-    Order o3 = {523, 500, 600, 2, "Pending"};
+//int main(){
+    //Order o1 = {101, 100, 200, 1, "Pending", -1};
+    //Order o2 = {312, 300, 400, 3, "Pending", -1};
+    //Order o3 = {523, 500, 600, 2, "Pending", -1};
 
-    enqueue(o1);
-    enqueue(o2);
-    enqueue(o3);
+    //enqueue(o1);
+    //enqueue(o2);
+    //enqueue(o3);
 
-    displayOrders();
+    //displayOrders();
 
-    dequeue();
-    displayOrders();
+    //dequeue();
+    //displayOrders();
 
-    insertMaxHeap(o1);
-    insertMaxHeap(o2);
-    insertMaxHeap(o3);
-    removeMaxHeap();
+    //insertMaxHeap(o1);
+    //insertMaxHeap(o2);
+    //insertMaxHeap(o3);
+    //removeMaxHeap();
 
-    insertHashTable(o1);
-    insertHashTable(o2);
-    insertHashTable(o3);
+    //insertHashTable(o1);
+    //insertHashTable(o2);
+    //insertHashTable(o3);
 
-    searchHashTable(312);
-    searchHashTable(999); // Non-existent order
+    //searchHashTable(312);
+    //searchHashTable(999); // Non-existent order
 
-    deleteHashTable(312);
+    //deleteHashTable(312);
    
-    searchHashTable(312);
-    searchHashTable(523);
+    //searchHashTable(312);
+    //searchHashTable(523);
 
-    displayHashTable();
+    //displayHashTable();
 
-    return 0;
-}
+    //return 0;
+//}

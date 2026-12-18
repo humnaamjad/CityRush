@@ -33,4 +33,8 @@ void searchHashTable(int orderID);
 void deleteHashTable(int orderID);
 void displayHashTable();
 
+// Integration with Vehicle Management
+Order* findOrderByID(int orderID);
+void updateOrderCopies(Order order);
+
 #endif
