@@ -2,9 +2,7 @@
 #ifndef GRAPH_H
 #define GRAPH_H
 
-#include <string>
 #include <iostream>
-using namespace std;
 
 
 struct Node{
