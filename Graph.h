@@ -3,6 +3,8 @@
 #define GRAPH_H
 
 #include <iostream>
+#include <string>
+using namespace std;
 
 
 struct Node{
@@ -233,7 +235,104 @@ public:
         return answer;
     }
 
+//dijkstra logic but returns the shortest path's route
+int* getShortestPath(int source, int destination, int& pathLength)  //exposes the route calculated for vehicle movement
+{
+    const double INF = 1e18;
 
+    pathLength = 0;
+
+    if (source < 0 || source >= V ||
+        destination < 0 || destination >= V)
+        return NULL;
+
+    double* dist = new double[V];
+    int* parent = new int[V];
+    bool* visited = new bool[V];
+
+    for (int i = 0; i < V; i++)
+    {
+        dist[i] = INF;
+        parent[i] = -1;
+        visited[i] = false;
+    }
+
+    dist[source] = 0;
+
+    // Same Dijkstra logic, using distance
+    for (int count = 0; count < V; count++)
+    {
+        int u = -1;
+        double minimum = INF;
+
+        for (int i = 0; i < V; i++)
+        {
+            if (!visited[i] && dist[i] < minimum)
+            {
+                minimum = dist[i];
+                u = i;
+            }
+        }
+
+        if (u == -1)
+            break;
+
+        visited[u] = true;
+
+        if (u == destination)
+            break;
+
+        Node* temp = head[u];
+
+        while (temp != NULL)
+        {
+            int v = temp->vertex;
+
+            if (!visited[v] &&
+                dist[u] + temp->distanceKm < dist[v])
+            {
+                dist[v] = dist[u] + temp->distanceKm;
+                parent[v] = u;
+            }
+
+            temp = temp->next;
+        }
+    }
+
+    // Check if destination is unreachable
+    if (dist[destination] == INF)
+    {
+        delete[] dist;
+        delete[] parent;
+        delete[] visited;
+
+        return NULL;
+    }
+
+    // Reconstruct path
+    int* tempPath = new int[V];
+    int current = destination;
+
+    while (current != -1)
+    {
+        tempPath[pathLength++] = current;
+        current = parent[current];
+    }
+
+    int* path = new int[pathLength];
+
+    for (int i = 0; i < pathLength; i++)
+    {
+        path[i] = tempPath[pathLength - 1 - i];
+    }
+
+    delete[] tempPath;
+    delete[] dist;
+    delete[] parent;
+    delete[] visited;
+
+    return path;
+}
     
 
     // Destructor

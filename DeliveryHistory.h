@@ -4,7 +4,7 @@
 #include <string>
 using namespace std;
 
-struct DeliveryRecord
+struct DeliveryRecord  //Doubly LL
 {
     int orderID;
     int vehicleID;
