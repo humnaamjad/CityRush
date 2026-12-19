@@ -11,6 +11,9 @@ struct Vehicle //singly LL
     int vehicleID;
     string driverName;
     string vehicleType;
+    int* route = NULL;
+    int routeLength = 0;     //for vehicle route handling
+    int routePosition = 0;
 
     int currentNode; //for storing graph index of the vehicle's current location
     bool isAvailable = true; //for delivery
@@ -38,17 +41,13 @@ bool SearchVehicle(int vehicleID);
 
 void UpdateVehicle(int vehicleID);
 
-void AssignVehicle(
-    Order& order,
-    Graph& graph,
-    RoadNode* nodes,
-    int totalNodes
-);
+void AssignVehicle(Order& order,Graph& graph,RoadNode* nodes,int totalNodes);
 
-void CompleteDelivery(
-    Order& order,
-    RoadNode* nodes,
-    int totalNodes
-);
+//Methods for vehicle movement and route handling
+void setVehicleRoute(Vehicle* vehicle, Graph& graph, int destination);
+bool moveVehicleOneStep(Vehicle* vehicle);
+void moveVehicleToPickup(Vehicle* vehicle,Order& order,Graph& graph,RoadNode* nodes,int totalNodes);
+
+void CompleteDelivery(Order& order,Graph& graph,RoadNode* nodes,int totalNodes);
 
 #endif
