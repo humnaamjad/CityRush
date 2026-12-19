@@ -2,6 +2,7 @@
 #ifndef GRAPH_H
 #define GRAPH_H
 
+#include "MinHeap.h"
 #include <iostream>
 #include <string>
 using namespace std;
@@ -11,6 +12,7 @@ struct Node{
     int vertex;
     double distanceKm;
     double travelTimeMin;
+    bool blocked = false;
     Node* next = NULL;
 
     Node(int v, double d, double t){
@@ -67,18 +69,64 @@ public:
     head[u] = newNode;
     }
 
+    bool blockRoad(int from, int to)
+    {
+        if (from < 0 || from >= V || to < 0 || to >= V)
+            return false;
+
+        Node* temp = head[from];
+
+        while (temp != NULL)
+        {
+            if (temp->vertex == to)
+            {
+                if (temp->blocked)
+                    return false;
+
+                temp->blocked = true;
+                return true;
+            }
+
+            temp = temp->next;
+        }
+
+        return false;
+    }
+
+
+    bool unblockRoad(int from, int to)
+    {
+        if (from < 0 || from >= V || to < 0 || to >= V)
+            return false;
+
+        Node* temp = head[from];
+
+        while (temp != NULL)
+        {
+            if (temp->vertex == to)
+            {
+                if (!temp->blocked)
+                    return false;
+
+                temp->blocked = false;
+                return true;
+            }
+
+            temp = temp->next;
+        }
+
+        return false;
+    }
+
 
     // Display adjacency list
-    void display()
-    {
-        for (int i = 0; i < V; i++)
-        {
+    void display(){
+        for (int i = 0; i < V; i++){
             cout << i << " -> ";
 
             Node* temp = head[i];
 
-            while (temp != NULL)
-            {
+            while (temp != NULL){
                 cout << "(" << temp->vertex<< ", " << temp->distanceKm << " km, " << temp->travelTimeMin << " min) -> ";
 
                 temp = temp->next;
@@ -114,8 +162,7 @@ public:
         const double INF = 1e18;
 
         // Validate source and destination
-        if (source < 0 || source >= V ||
-            destination < 0 || destination >= V)
+        if (source < 0 || source >= V ||destination < 0 || destination >= V)
         {
             if (showRoute)
                 cout << "Invalid source or destination!" << endl;
@@ -136,25 +183,21 @@ public:
         }
 
         dist[source] = 0;
+        MinHeap heap;
+        heap.insert(source, 0);
 
         // Dijkstra's Algorithm
-        for (int count = 0; count < V; count++)
-        {
-            int u = -1;
-            double minimum = INF;
+        while (!heap.isEmpty()){
+            HeapNode current;
 
-            // Find minimum-distance unvisited vertex
-            for (int i = 0; i < V; i++)
-            {
-                if (!visited[i] && dist[i] < minimum)
-                {
-                    minimum = dist[i];
-                    u = i;
-                }
-            }
-
-            if (u == -1)
+            if (!heap.removeMin(current))
                 break;
+
+            int u = current.vertex;
+
+            // Skip outdated or already visited entries
+            if (visited[u] || current.distance > dist[u])
+                continue;
 
             visited[u] = true;
 
@@ -174,10 +217,11 @@ public:
                 else
                     weight = temp->distanceKm;
 
-                if (!visited[v] && dist[u] + weight < dist[v])
-                {
+                if (!temp->blocked && !visited[v] && dist[u] + weight < dist[v]){ //RELAXATION
                     dist[v] = dist[u] + weight;
                     parent[v] = u;
+
+                    heap.insert(v, dist[v]);
                 }
 
                 temp = temp->next;
@@ -288,9 +332,7 @@ int* getShortestPath(int source, int destination, int& pathLength)  //exposes th
         {
             int v = temp->vertex;
 
-            if (!visited[v] &&
-                dist[u] + temp->distanceKm < dist[v])
-            {
+            if (!temp->blocked &&!visited[v] && dist[u] + temp->distanceKm < dist[v]){
                 dist[v] = dist[u] + temp->distanceKm;
                 parent[v] = u;
             }
