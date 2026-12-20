@@ -50,22 +50,19 @@ void DisplayVehicles()
     }
 }
 
-bool SearchVehicle(int vehicleID)
+Vehicle* SearchVehicle(int vehicleID)
 {
     Vehicle* temp = vehicleHead;
 
-    while (temp != NULL)
+    while(temp != NULL)
     {
-        if (temp->vehicleID == vehicleID){
-           cout << "Vehicle Found: " << endl;
-            cout << "Vehicle ID: " << temp->vehicleID << ", Driver Name: " << temp->driverName << ", Vehicle Type: " << temp->vehicleType << ", Current Node: " << temp->currentNode << ", Status: " << (temp->isAvailable ? "Available" : "Busy") << endl;
-            return true;
-        }
+        if(temp->vehicleID == vehicleID)
+            return temp;
+
         temp = temp->next;
     }
 
-    cout << "Vehicle with ID " << vehicleID << " not found." << endl;
-    return false;
+    return NULL;
 }
 
 void UpdateVehicle(int vehicleID) //Upadating vehicle details (driver and type)
@@ -93,13 +90,13 @@ void UpdateVehicle(int vehicleID) //Upadating vehicle details (driver and type)
 }
 
 //Automatically assign the nearest available vehicle to the restaurant or pickup location.
-void AssignVehicle(Order& order,Graph& graph,RoadNode* nodes,int totalNodes)
+bool AssignVehicle(Order& order,Graph& graph,RoadNode* nodes,int totalNodes)
 {
     // 1. Check whether order is already assigned
-    if (order.assignedVehicleID != -1 || order.status == "Completed")
+    if (order.assignedVehicleID != -1 || order.status != WAITING)
     {
         cout << "This order cannot be assigned!" << endl;
-        return;
+        return false;
     }
 
     // 2. Convert pickup OSM ID to graph index
@@ -108,7 +105,7 @@ void AssignVehicle(Order& order,Graph& graph,RoadNode* nodes,int totalNodes)
     if (pickupNode == -1)
     {
         cout << "Pickup location not found!" << endl;
-        return;
+        return false;
     }
 
     Vehicle* temp = vehicleHead;
@@ -135,28 +132,58 @@ void AssignVehicle(Order& order,Graph& graph,RoadNode* nodes,int totalNodes)
     if (nearestVehicle == NULL || minimumDistance >= 1e18)
     {
         cout << "No available vehicle can reach this pickup location!" << endl;
-        return;
+        return false;
     }
 
     // 5. Assign vehicle
+    if(!assignVehicleToOrder(order.orderID, nearestVehicle->vehicleID)){
+        return false;
+    }
+
     nearestVehicle->startingNode = nearestVehicle->currentNode;
     nearestVehicle->isAvailable = false;
     nearestVehicle->assignedOrderID = order.orderID;
-
-    order.assignedVehicleID = nearestVehicle->vehicleID;
-    order.status = "Assigned";
 
     cout << "\nVehicle assigned successfully!" << endl;
     cout << "Order ID: " << order.orderID << endl;
     cout << "Vehicle ID: " << nearestVehicle->vehicleID << endl;
     cout << "Driver: " << nearestVehicle->driverName << endl;
     cout << "Distance to pickup: " << minimumDistance << " km" << endl;
+    return true;
+}
+
+void dispatchOrders(Graph& graph, RoadNode* nodes, int totalNodes)
+{
+    Order topOrder;
+
+    if(!peekMax(topOrder))
+    {
+        cout << "No orders waiting for assignment!" << endl;
+        return;
+    }
+
+    if(AssignVehicle(topOrder, graph, nodes, totalNodes))
+    {
+        Order removedOrder;
+        removeMaxHeap(removedOrder);
+
+        cout << "Order " << removedOrder.orderID
+             << " dispatched successfully!" << endl;
+    }
+    else
+    {
+        cout << "Could not dispatch the highest-priority order." << endl;
+    }
 }
 
 //VEHICLE MOVEMENT AND ROUTE HANDLING METHODS
 
 // HELPER METHOD to find route from current vehicle location to destination node
 void setVehicleRoute(Vehicle* vehicle, Graph& graph, int destination){
+
+    if (vehicle == NULL)
+    return;
+    
     // Free previous route, if any
     delete[] vehicle->route;
 
@@ -196,7 +223,7 @@ bool moveVehicleOneStep(Vehicle* vehicle){
 }
 
 void moveVehicleToPickup(Vehicle* vehicle,Order& order,Graph& graph,RoadNode* nodes,int totalNodes){
-    if (vehicle == NULL || order.status != "Assigned" ||vehicle->assignedOrderID != order.orderID ||order.assignedVehicleID != vehicle->vehicleID){
+    if (vehicle == NULL || order.status != ASSIGNED ||vehicle->assignedOrderID != order.orderID ||order.assignedVehicleID != vehicle->vehicleID){
         cout << "Invalid vehicle or order!" << endl;
         return;
     }
@@ -227,7 +254,9 @@ void moveVehicleToPickup(Vehicle* vehicle,Order& order,Graph& graph,RoadNode* no
     }
 
     // Update order status
-    order.status = "Picked Up";
+
+    updateOrderStatus(order.orderID, PICKED_UP);
+    order.status = PICKED_UP;
 
     cout << "\nPickup location reached!" << endl;
     cout << "Order ID: " << order.orderID << endl;
@@ -240,7 +269,7 @@ void moveVehicleToDropoff(Vehicle* vehicle, Order& order, Graph& graph,RoadNode*
         return;
     }
 
-    if (order.status != "Picked Up" ||vehicle->assignedOrderID != order.orderID ||order.assignedVehicleID != vehicle->vehicleID){
+    if (order.status != PICKED_UP ||vehicle->assignedOrderID != order.orderID ||order.assignedVehicleID != vehicle->vehicleID){
         cout << "Order has not been picked up yet.\n";
         return;
     }
@@ -276,7 +305,7 @@ void moveVehicleToDropoff(Vehicle* vehicle, Order& order, Graph& graph,RoadNode*
 void CompleteDelivery(Order& order, Graph& graph, RoadNode* nodes, int totalNodes)
 {
     // 1. Check order status
-    if (order.status != "Picked Up" || order.assignedVehicleID == -1){
+    if (order.status != PICKED_UP || order.assignedVehicleID == -1){
         cout << "This order has no active vehicle assignment!" << endl;
         return;
     }
@@ -360,8 +389,10 @@ void CompleteDelivery(Order& order, Graph& graph, RoadNode* nodes, int totalNode
     temp->startingNode = -1;
 
     // 13. Update order status
-    order.status = "Completed";
+    order.status = COMPLETED;
     order.assignedVehicleID = -1;
+
+    updateOrderCopies(order);
 
         cout << "\nDelivery completed successfully!" << endl;
         cout << "Order ID: " << order.orderID << endl;

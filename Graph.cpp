@@ -2,8 +2,6 @@
 #include "Graph.h"
 #include <fstream>
 #include <sstream>
-#include <algorithm>
-#include <cctype>
 using namespace std;
 
 
@@ -76,101 +74,6 @@ int loadNodes(RoadNode*& nodes)
     cout << "Total nodes loaded: " << index << endl;
 
     return index;
-}
-
-
-int loadPlaces(Place*& places)
-{
-    ifstream file("places.csv");
-
-    if (!file.is_open())
-    {
-        cout << "Error opening places.csv!" << endl;
-        return 0;
-    }
-
-    string line;
-
-    // Skip header
-    getline(file, line);
-
-    int count = 0;
-
-    // Count records
-    while (getline(file, line))
-    {
-        if (!line.empty())
-            count++;
-    }
-
-    file.close();
-
-    places = new Place[count];
-
-    file.open("places.csv");
-    getline(file, line); // Skip header again
-
-    int index = 0;
-
-    while (getline(file, line))
-    {
-        if (line.empty())
-            continue;
-
-        stringstream ss(line);
-
-        string placeID, name, latitude, longitude;
-        string nodeID, type, nearestDistance;
-
-        getline(ss, placeID, ',');
-        getline(ss, name, ',');
-        getline(ss, latitude, ',');
-        getline(ss, longitude, ',');
-        getline(ss, nodeID, ',');
-        getline(ss, type, ',');
-        getline(ss, nearestDistance, ',');
-
-        places[index].placeID = stoi(placeID);
-        places[index].name = name;
-        places[index].latitude = stod(latitude);
-        places[index].longitude = stod(longitude);
-        places[index].nodeID = stoll(nodeID);
-        places[index].type = type;
-        places[index].nearestDistance = stod(nearestDistance);
-
-        index++;
-    }
-
-    file.close();
-
-    cout << "Total places loaded: " << index << endl;
-
-    return index;
-}
-
-string toLowerCase(string str)
-{
-    for (int i = 0; i < str.length(); i++)
-    {
-        str[i] = tolower(str[i]);
-    }
-
-    return str;
-}
-
-int findPlace(Place* places, int totalPlaces, string searchName)
-{
-    searchName = toLowerCase(searchName);
-
-    for (int i = 0; i < totalPlaces; i++)
-    {
-        if (toLowerCase(places[i].name) == searchName)
-        {
-            return i;
-        }
-    }
-
-    return -1;
 }
 
 

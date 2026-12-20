@@ -38,11 +38,13 @@ void AddVehicle(
 
 void DisplayVehicles();
 
-bool SearchVehicle(int vehicleID);
+Vehicle* SearchVehicle(int vehicleID);
 
 void UpdateVehicle(int vehicleID);
 
-void AssignVehicle(Order& order,Graph& graph,RoadNode* nodes,int totalNodes);
+bool AssignVehicle(Order& order,Graph& graph,RoadNode* nodes,int totalNodes);
+
+void dispatchOrders(Graph& graph, RoadNode* nodes, int totalNodes);
 
 //Methods for vehicle movement and route handling
 void setVehicleRoute(Vehicle* vehicle, Graph& graph, int destination); //from current location to destination node

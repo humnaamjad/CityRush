@@ -6,12 +6,7 @@
 using namespace std;
 
 // Order Status
-enum OrderStatus{
-    WAITING,
-    ASSIGNED,
-    PICKED_UP,
-    COMPLETED
-};
+enum OrderStatus{WAITING,ASSIGNED,PICKED_UP,COMPLETED};
 
 // Order Structure
 struct Order{

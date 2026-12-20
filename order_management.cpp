@@ -442,8 +442,17 @@ bool assignVehicleToOrder(int orderID, int vehicleID){
 
     Order* foundOrder = findOrderByID(orderID);
 
+    // check if order exists
     if(foundOrder == NULL){
         cout << "Order not found!" << endl;
+        return false;
+    }
+
+    // Check if order is eligible for assignment
+    if(foundOrder->assignedVehicleID != -1 ||
+       foundOrder->status != WAITING){
+
+        cout << "Order cannot be assigned!" << endl;
         return false;
     }
 

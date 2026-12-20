@@ -30,16 +30,6 @@ struct RoadNode
     double longitude;
 };
 
-struct Place
-{
-    int placeID;
-    string name;
-    double latitude;
-    double longitude;
-    long long nodeID;
-    string type;
-    double nearestDistance;
-};
 
 class Graph
 {
@@ -399,9 +389,6 @@ int* getShortestPath(int source, int destination, int& pathLength)  //exposes th
 
 // Function declarations
 int loadNodes(RoadNode*& nodes);
-int loadPlaces(Place*& places);
-string toLowerCase(string str);
-int findPlace(Place* places, int totalPlaces, string searchName);
 int findNodeIndex(RoadNode* nodes, int totalNodes, long long id);
 void loadRoads(Graph& graph, RoadNode* nodes, int totalNodes);
 
