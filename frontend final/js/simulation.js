@@ -36,10 +36,11 @@
   }
 
   class SimulationController {
-    constructor({ api, onToast, onStateChange } = {}) {
+    constructor({ api, onToast, onStateChange, onAfterAction } = {}) {
       this.api = api;
       this.onToast = onToast || (() => {});
       this.onStateChange = onStateChange || (() => {});
+      this.onAfterAction = onAfterAction || (() => {});
 
       this.status = 'Idle'; // 'Idle' | 'Running' | 'Paused'
       this.elapsedMs = 0;
@@ -101,6 +102,7 @@
           this._startClock();
           this.addEvent({ type: 'success', description: 'C++ simulation engine started.', refId: 'ENGINE' });
           this.onToast('C++ simulation engine started.', 'success');
+          this.onAfterAction('start');
         } catch (err) {
           this.addEvent({ type: 'error', description: `Start failed: ${err.message}`, refId: 'API' });
           this.onToast(`Failed to start simulation: ${err.message}`, 'error');
@@ -125,6 +127,7 @@
           this.status = 'Paused';
           this._stopClock();
           this.addEvent({ type: 'warning', description: 'C++ simulation paused.', refId: 'ENGINE' });
+          this.onAfterAction('pause');
         } catch (err) {
           this.onToast(`Pause failed: ${err.message}`, 'error');
         }
@@ -143,6 +146,7 @@
           this.status = 'Running';
           this._startClock();
           this.addEvent({ type: 'info', description: 'C++ simulation resumed.', refId: 'ENGINE' });
+          this.onAfterAction('resume');
         } catch (err) {
           this.onToast(`Resume failed: ${err.message}`, 'error');
         }
@@ -155,7 +159,10 @@
       if (this.api && this.api.isConnected()) {
         try {
           await this.api.resetSimulation();
+          this.events = [];
           this.addEvent({ type: 'info', description: 'C++ simulation reset to Idle.', refId: 'ENGINE' });
+          this.onToast('C++ simulation reset.', 'info');
+          this.onAfterAction('reset');
         } catch (err) {
           this.onToast(`Reset failed: ${err.message}`, 'error');
         }
@@ -165,6 +172,18 @@
       this._stopClock();
       this.renderStatus();
       this.onStateChange(this.getSnapshot());
+    }
+
+    syncFromBackend(simInfo) {
+      if (!simInfo || !simInfo.status) return;
+      this.status = simInfo.status;
+      if (Number.isFinite(simInfo.elapsed_ms)) this.elapsedMs = simInfo.elapsed_ms;
+      if (this.status === 'Running') {
+        this._startClock();
+      } else {
+        this._stopClock();
+      }
+      this.renderStatus();
     }
 
     setReadoutCounts({ active = 0, completed = 0 } = {}) {

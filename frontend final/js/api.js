@@ -114,7 +114,7 @@
     return parseCSV(text);
   }
 
-  async function requestJSON(path, options = {}, timeoutMs = 2500) {
+  async function requestJSON(path, options = {}, timeoutMs = 8000) {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), timeoutMs);
     try {
@@ -124,7 +124,14 @@
         ...options
       });
       if (!res.ok) {
-        throw new Error(`Backend HTTP ${res.status} on ${path}`);
+        let message = `Backend HTTP ${res.status} on ${path}`;
+        try {
+          const errData = await res.json();
+          if (errData && errData.error) message = errData.error;
+        } catch (_) {
+          // keep default message
+        }
+        throw new Error(message);
       }
       return await res.json();
     } finally {
@@ -262,7 +269,7 @@
     /** Probe the placeholder Node.js/Express backend health endpoint. */
     async pingBackend() {
       try {
-        const data = await requestJSON('/health', {}, 1800);
+        const data = await requestJSON('/health', {}, 5000);
         backendConnected = Boolean(data && (data.ok !== false));
         return { connected: backendConnected, info: data };
       } catch (err) {
@@ -279,7 +286,7 @@
     async loadRoadNetwork({ preferBackend = false } = {}) {
       if (preferBackend && backendConnected) {
         try {
-          const payload = await requestJSON('/network', {}, 6000);
+          const payload = await requestJSON('/network', {}, 10000);
           return normalizeDataset(
             payload.nodes || [],
             payload.roads || [],
@@ -372,6 +379,90 @@
         return { ok: false, offline: true, message: 'C++ engine backend not connected.' };
       }
       return requestJSON('/simulation/reset', { method: 'POST' });
+    },
+
+    /** GET /api/simulation/status */
+    async getSimulationStatus() {
+      if (!backendConnected) return { ok: false, offline: true, status: 'Idle', elapsed_ms: 0 };
+      return requestJSON('/simulation/status');
+    },
+
+    /** POST /api/orders */
+    async createOrder(payload) {
+      if (!backendConnected) throw new Error('C++ engine backend not connected.');
+      return requestJSON('/orders', { method: 'POST', body: JSON.stringify(payload) });
+    },
+
+    /** POST /api/orders/process-queue */
+    async processOrderQueue() {
+      if (!backendConnected) throw new Error('C++ engine backend not connected.');
+      return requestJSON('/orders/process-queue', { method: 'POST' });
+    },
+
+    /** POST /api/orders/dispatch */
+    async dispatchOrders() {
+      if (!backendConnected) throw new Error('C++ engine backend not connected.');
+      return requestJSON('/orders/dispatch', { method: 'POST' });
+    },
+
+    /** POST /api/orders/:id/pickup */
+    async moveOrderToPickup(orderId) {
+      if (!backendConnected) throw new Error('C++ engine backend not connected.');
+      return requestJSON(`/orders/${encodeURIComponent(orderId)}/pickup`, { method: 'POST' });
+    },
+
+    /** POST /api/orders/:id/dropoff */
+    async moveOrderToDropoff(orderId) {
+      if (!backendConnected) throw new Error('C++ engine backend not connected.');
+      return requestJSON(`/orders/${encodeURIComponent(orderId)}/dropoff`, { method: 'POST' });
+    },
+
+    /** POST /api/vehicles */
+    async addVehicle(payload) {
+      if (!backendConnected) throw new Error('C++ engine backend not connected.');
+      return requestJSON('/vehicles', { method: 'POST', body: JSON.stringify(payload) });
+    },
+
+    /** PUT /api/vehicles/:id */
+    async updateVehicle(vehicleId, payload) {
+      if (!backendConnected) throw new Error('C++ engine backend not connected.');
+      return requestJSON(`/vehicles/${encodeURIComponent(vehicleId)}`, { method: 'PUT', body: JSON.stringify(payload) });
+    },
+
+    /** DELETE /api/vehicles/:id */
+    async removeVehicle(vehicleId) {
+      if (!backendConnected) throw new Error('C++ engine backend not connected.');
+      return requestJSON(`/vehicles/${encodeURIComponent(vehicleId)}`, { method: 'DELETE' });
+    },
+
+    /** POST /api/routes/calculate */
+    async calculateRoute(payload) {
+      if (!backendConnected) throw new Error('C++ engine backend not connected.');
+      return requestJSON('/routes/calculate', { method: 'POST', body: JSON.stringify(payload) }, 6000);
+    },
+
+    /** DELETE /api/routes/custom */
+    async clearCustomRoute() {
+      if (!backendConnected) return { ok: false, offline: true };
+      return requestJSON('/routes/custom', { method: 'DELETE' });
+    },
+
+    /** GET /api/roads/blocked */
+    async getBlockedRoads() {
+      if (!backendConnected) return [];
+      return requestJSON('/roads/blocked');
+    },
+
+    /** POST /api/roads/block */
+    async blockRoad(from, to) {
+      if (!backendConnected) throw new Error('C++ engine backend not connected.');
+      return requestJSON('/roads/block', { method: 'POST', body: JSON.stringify({ from, to }) });
+    },
+
+    /** POST /api/roads/undo */
+    async undoBlockedRoad() {
+      if (!backendConnected) throw new Error('C++ engine backend not connected.');
+      return requestJSON('/roads/undo', { method: 'POST' });
     },
 
     /**

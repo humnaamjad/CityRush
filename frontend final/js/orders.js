@@ -21,8 +21,9 @@
   }
 
   class OrdersPanel {
-    constructor({ onSelectOrder } = {}) {
+    constructor({ onSelectOrder, onOrderAction } = {}) {
       this.onSelectOrder = onSelectOrder || (() => {});
+      this.onOrderAction = onOrderAction || (() => {});
       this.orders = [];
       this.selectedOrderId = null;
 
@@ -192,11 +193,18 @@
         <span>Customer</span><span>${escapeHtml(order.customerName)} (#${escapeHtml(order.customerId)})</span>
         <span>Pickup</span><span>${escapeHtml(order.pickupName)}</span>
         <span>Drop-off</span><span>${escapeHtml(order.dropoffName)}</span>
-        <span>Priority</span><span>${escapeHtml(order.priority)}</span>
+        <span>Priority</span><span>${escapeHtml(order.priority)}${Number.isFinite(order.priorityValue) ? ` (${order.priorityValue})` : ''}</span>
         <span>Vehicle</span><span class="mono">${order.vehicleId ? escapeHtml(order.vehicleId) : 'Unassigned'}</span>
         <span>Route Dist</span><span class="mono">${escapeHtml(distText)}</span>
         <span>Data Source</span><span>${order.isPreview ? 'DEMO PREVIEW' : 'C++ Engine'}</span>
+        ${!order.isPreview && order.status === 'Assigned' ? `<button type="button" class="btn-tiny" data-order-action="pickup" data-id="${escapeHtml(order.id)}">Move to Pickup</button><span></span>` : ''}
+        ${!order.isPreview && order.status === 'Picked Up' ? `<button type="button" class="btn-tiny" data-order-action="dropoff" data-id="${escapeHtml(order.id)}">Move to Drop-off</button><span></span>` : ''}
       `;
+      this.detailBody.querySelectorAll('[data-order-action]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          this.onOrderAction(btn.getAttribute('data-order-action'), btn.getAttribute('data-id'));
+        });
+      });
     }
 
     renderSide() {

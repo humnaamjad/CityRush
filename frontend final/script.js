@@ -17,7 +17,10 @@
   const state = {
     dataset: null,
     demoMode: false,
-    pollTimer: null
+    pollTimer: null,
+    isRefreshing: false,
+    consecutiveFailures: 0,
+    lastCustomRouteNodes: []
   };
 
   let map = null;
@@ -74,7 +77,8 @@
   }
 
   async function refreshFromBackend() {
-    if (!CityRushAPI.isConnected()) return;
+    if (!CityRushAPI.isConnected() || state.isRefreshing) return;
+    state.isRefreshing = true;
     try {
       const [orders, vehicles, positions, routes, history, events] = await Promise.all([
         CityRushAPI.getOrders(),
@@ -84,6 +88,8 @@
         CityRushAPI.getDeliveryHistory(),
         CityRushAPI.getSimulationEvents()
       ]);
+
+      state.consecutiveFailures = 0;
 
       const mergedVehicles = (vehicles || []).map((v) => {
         const pos = (positions || []).find((p) => p.vehicle_id === v.id || p.id === v.id);
@@ -107,7 +113,7 @@
       fleetPanel.setVehicles(mergedVehicles);
       map.setVehicles(mergedVehicles);
       map.setRoutes(routes || []);
-      if (Array.isArray(events) && events.length > 0) sim.setEvents(events);
+      if (Array.isArray(events)) sim.setEvents(events);
 
       const counts = ui.updateStats({
         orders: orders || [],
@@ -117,9 +123,14 @@
       });
       sim.setReadoutCounts({ active: counts.active, completed: counts.completed });
     } catch (err) {
-      stopPolling();
-      ui.setDataMode('preview', err.message);
-      ui.toast(`Lost connection to backend: ${err.message}`, 'warning');
+      state.consecutiveFailures += 1;
+      if (state.consecutiveFailures >= 2) {
+        stopPolling();
+        ui.setDataMode('preview', err.message);
+        ui.toast(`Lost connection to backend: ${err.message}`, 'warning');
+      }
+    } finally {
+      state.isRefreshing = false;
     }
   }
 
@@ -148,6 +159,21 @@
     if (probe.connected) {
       state.demoMode = false;
       ui.setDataMode('live', CityRushAPI.getBaseUrl());
+      // Reload exact dataset loaded by the C++ backend so place/road/node IDs match 100%
+      try {
+        const backendDataset = await CityRushAPI.loadRoadNetwork({ preferBackend: true });
+        if (backendDataset && backendDataset.nodes && backendDataset.nodes.length > 0) {
+          state.dataset = backendDataset;
+          map.setDataset(backendDataset);
+          ui.setDataset(backendDataset);
+          populateDatasetSelectors(backendDataset);
+        }
+      } catch (_) {
+        // keep already loaded CSV dataset
+      }
+      if (probe.info && probe.info.simulation) {
+        sim.syncFromBackend(probe.info.simulation);
+      }
       sim.addEvent({
         type: 'success',
         description: `Connected to C++ engine bridge at ${CityRushAPI.getBaseUrl()}.`,
@@ -298,7 +324,15 @@
 
     sim = new SimulationController({
       api: CityRushAPI,
-      onToast: (msg, type) => ui.toast(msg, type)
+      onToast: (msg, type) => ui.toast(msg, type),
+      onAfterAction: (action) => {
+        if (action === 'reset') {
+          state.lastCustomRouteNodes = [];
+          const resEl = document.getElementById('routeCalcResult');
+          if (resEl) resEl.textContent = 'Dijkstra ready';
+        }
+        refreshFromBackend();
+      }
     });
 
     ordersPanel = new OrdersPanel({
@@ -319,6 +353,24 @@
           ui.switchView('simulation');
           setTimeout(() => map.highlightMarkers(markers, true), 60);
         }
+      },
+      async onOrderAction(action, orderId) {
+        if (!CityRushAPI.isConnected()) {
+          ui.toast('Connect to the C++ backend first.', 'warning');
+          return;
+        }
+        try {
+          if (action === 'pickup') {
+            await CityRushAPI.moveOrderToPickup(orderId);
+            ui.toast(`Order #${orderId} moved to pickup!`, 'success');
+          } else if (action === 'dropoff') {
+            await CityRushAPI.moveOrderToDropoff(orderId);
+            ui.toast(`Order #${orderId} delivered!`, 'success');
+          }
+          await refreshFromBackend();
+        } catch (err) {
+          ui.toast(err.message, 'error');
+        }
       }
     });
 
@@ -327,6 +379,19 @@
         map.highlightVehicle(vehicle ? vehicle.id : null);
         if (vehicle && !vehicle.currentNodeId && !Number.isFinite(vehicle.lat)) {
           ui.toast(`${vehicle.id} has no live C++ GPS/node position yet.`, 'info');
+        }
+      },
+      async onRemoveVehicle(vehicleId) {
+        if (!CityRushAPI.isConnected()) {
+          ui.toast('Connect to the C++ backend first.', 'warning');
+          return;
+        }
+        try {
+          await CityRushAPI.removeVehicle(vehicleId);
+          ui.toast(`Vehicle #${vehicleId} removed.`, 'info');
+          await refreshFromBackend();
+        } catch (err) {
+          ui.toast(err.message, 'error');
         }
       }
     });
@@ -351,6 +416,7 @@
 
     bindMapControls();
     bindMapSearch();
+    bindBackendForms();
 
     // Load real Islamabad F-6 / F-7 CSV datasets
     const overlay = document.getElementById('mapLoadingOverlay');
@@ -359,6 +425,7 @@
       state.dataset = dataset;
       map.setDataset(dataset);
       ui.setDataset(dataset);
+      populateDatasetSelectors(dataset);
       ui.setDataMode('preview');
 
       sim.addEvent({
@@ -390,6 +457,176 @@
 
     // Quietly probe placeholder backend once on startup without spamming errors
     tryConnectBackend(CityRushAPI.getBaseUrl(), true);
+  }
+
+  function populateDatasetSelectors(dataset) {
+    if (!dataset) return;
+    const eligibleTypes = new Set(['restaurant', 'cafe', 'fast_food', 'bakery']);
+    const eligiblePlaces = dataset.places.filter((p) => eligibleTypes.has(p.type));
+
+    const fillSelect = (id, items, getValue, getLabel) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const prev = el.value;
+      el.innerHTML = items.map((item) => {
+        const val = String(getValue(item));
+        const lbl = String(getLabel(item)).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        return `<option value="${val}">${lbl}</option>`;
+      }).join('');
+      if (prev && items.some((i) => String(getValue(i)) === prev)) {
+        el.value = prev;
+      }
+    };
+
+    fillSelect('newOrderPlaceSelect', eligiblePlaces, (p) => p.id, (p) => `#${p.id} ${p.name} (${p.type})`);
+    fillSelect('newOrderCustomerSelect', dataset.customers, (c) => c.id, (c) => `#${c.id} ${c.name}`);
+    fillSelect('newVehicleNodeSelect', eligiblePlaces.slice(0, 60), (p) => p.nodeId, (p) => `Near ${p.name} (${p.nodeId})`);
+
+    fillSelect('routeSourceSelect', dataset.places, (p) => p.nodeId, (p) => `From: ${p.name}`);
+    fillSelect('routeDestSelect', dataset.customers, (c) => c.homeNodeId, (c) => `To: ${c.name} (#${c.id})`);
+  }
+
+  function bindBackendForms() {
+    const orderForm = document.getElementById('createOrderForm');
+    if (orderForm) {
+      orderForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!CityRushAPI.isConnected()) {
+          ui.toast('Connect to the C++ backend first.', 'warning');
+          return;
+        }
+        try {
+          const orderId = Number(document.getElementById('newOrderIdInput').value);
+          const pickupPlaceId = Number(document.getElementById('newOrderPlaceSelect').value);
+          const customerId = Number(document.getElementById('newOrderCustomerSelect').value);
+          const priority = Number(document.getElementById('newOrderPrioritySelect').value);
+          const deadline = Number(document.getElementById('newOrderDeadlineInput').value);
+          await CityRushAPI.createOrder({ orderId, pickupPlaceId, customerId, priority, deadline });
+          ui.toast(`Order #${orderId} created in C++ backend!`, 'success');
+          document.getElementById('newOrderIdInput').value = String(orderId + 1);
+          await refreshFromBackend();
+        } catch (err) {
+          ui.toast(err.message, 'error');
+        }
+      });
+    }
+
+    const processBtn = document.getElementById('btnProcessQueue');
+    if (processBtn) {
+      processBtn.addEventListener('click', async () => {
+        if (!CityRushAPI.isConnected()) return ui.toast('Connect to the C++ backend first.', 'warning');
+        try {
+          const r = await CityRushAPI.processOrderQueue();
+          ui.toast(r.log || 'Queue processed into MaxHeap.', 'info');
+          await refreshFromBackend();
+        } catch (err) {
+          ui.toast(err.message, 'error');
+        }
+      });
+    }
+
+    const dispatchBtn = document.getElementById('btnDispatchNext');
+    if (dispatchBtn) {
+      dispatchBtn.addEventListener('click', async () => {
+        if (!CityRushAPI.isConnected()) return ui.toast('Connect to the C++ backend first.', 'warning');
+        try {
+          const r = await CityRushAPI.dispatchOrders();
+          ui.toast((r.log || 'Dispatch executed.').replace(/\s+/g, ' ').trim(), 'success');
+          await refreshFromBackend();
+        } catch (err) {
+          ui.toast(err.message, 'error');
+        }
+      });
+    }
+
+    const vehicleForm = document.getElementById('addVehicleForm');
+    if (vehicleForm) {
+      vehicleForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!CityRushAPI.isConnected()) return ui.toast('Connect to the C++ backend first.', 'warning');
+        try {
+          const vehicleId = Number(document.getElementById('newVehicleIdInput').value);
+          const driverName = document.getElementById('newVehicleDriverInput').value.trim();
+          const vehicleType = document.getElementById('newVehicleTypeSelect').value;
+          const currentNode = document.getElementById('newVehicleNodeSelect').value;
+          await CityRushAPI.addVehicle({ vehicleId, driverName, vehicleType, currentNode });
+          ui.toast(`Vehicle #${vehicleId} added to C++ linked list!`, 'success');
+          document.getElementById('newVehicleIdInput').value = String(vehicleId + 1);
+          document.getElementById('newVehicleDriverInput').value = '';
+          await refreshFromBackend();
+        } catch (err) {
+          ui.toast(err.message, 'error');
+        }
+      });
+    }
+
+    const calcBtn = document.getElementById('btnCalcRoute');
+    const clearBtn = document.getElementById('btnClearRoute');
+    const blockBtn = document.getElementById('btnBlockRouteEdge');
+    const undoBtn = document.getElementById('btnUndoBlock');
+    const resEl = document.getElementById('routeCalcResult');
+
+    if (calcBtn) {
+      calcBtn.addEventListener('click', async () => {
+        if (!CityRushAPI.isConnected()) return ui.toast('Connect to the C++ backend first.', 'warning');
+        try {
+          const source = document.getElementById('routeSourceSelect').value;
+          const destination = document.getElementById('routeDestSelect').value;
+          const mode = document.getElementById('routeModeSelect').value;
+          const r = await CityRushAPI.calculateRoute({ source, destination, mode });
+          state.lastCustomRouteNodes = Array.isArray(r.node_ids) ? r.node_ids : [];
+          if (resEl) {
+            resEl.textContent = `C++ Dijkstra (${r.mode}): ${r.distance_km.toFixed(3)} km · ${r.travel_time_min.toFixed(2)} min · ${state.lastCustomRouteNodes.length} nodes`;
+          }
+          await refreshFromBackend();
+        } catch (err) {
+          if (resEl) resEl.textContent = `Route error: ${err.message}`;
+          ui.toast(err.message, 'error');
+        }
+      });
+    }
+
+    if (clearBtn) {
+      clearBtn.addEventListener('click', async () => {
+        state.lastCustomRouteNodes = [];
+        if (resEl) resEl.textContent = 'Dijkstra ready';
+        if (CityRushAPI.isConnected()) {
+          await CityRushAPI.clearCustomRoute();
+          await refreshFromBackend();
+        }
+      });
+    }
+
+    if (blockBtn) {
+      blockBtn.addEventListener('click', async () => {
+        if (!CityRushAPI.isConnected()) return ui.toast('Connect to the C++ backend first.', 'warning');
+        if (state.lastCustomRouteNodes.length < 2) {
+          return ui.toast('Calculate a route first to block its first edge.', 'info');
+        }
+        try {
+          const from = state.lastCustomRouteNodes[0];
+          const to = state.lastCustomRouteNodes[1];
+          const r = await CityRushAPI.blockRoad(from, to);
+          ui.toast(`Blocked road ${r.fromNodeId} -> ${r.toNodeId} (total blocked: ${r.blockedCount}).`, 'warning');
+          if (resEl) resEl.textContent = `Blocked ${r.fromNodeId}→${r.toNodeId} (${r.blockedCount} active)`;
+        } catch (err) {
+          ui.toast(err.message, 'error');
+        }
+      });
+    }
+
+    if (undoBtn) {
+      undoBtn.addEventListener('click', async () => {
+        if (!CityRushAPI.isConnected()) return ui.toast('Connect to the C++ backend first.', 'warning');
+        try {
+          const r = await CityRushAPI.undoBlockedRoad();
+          ui.toast(`Unblocked road ${r.fromNodeId} -> ${r.toNodeId} (remaining: ${r.blockedCount}).`, 'info');
+          if (resEl) resEl.textContent = `Unblocked ${r.fromNodeId}→${r.toNodeId} (${r.blockedCount} active)`;
+        } catch (err) {
+          ui.toast(err.message, 'error');
+        }
+      });
+    }
   }
 
   document.addEventListener('DOMContentLoaded', init);
