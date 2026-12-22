@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CityRush — Live Delivery Simulation | Islamabad F-6 / F-7</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Navigation Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-brand">
+        <img src="assets/logo.svg" alt="CityRush" class="brand-logo" width="34" height="34" />
+        <div class="brand-text">
+          <span class="brand-name">CityRush</span>
+          <span class="brand-sub">Auto Simulation</span>
+        </div>
+      </div>
+
+      <div class="sidebar-section-label">Control Room</div>
+      <nav class="sidebar-nav">
+        <button class="nav-item" data-view="overview" type="button">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span>Overview</span>
+        </button>
+        <button class="nav-item active" data-view="simulation" type="button">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H14a3.5 3.5 0 0 0 0-7h-4a3.5 3.5 0 0 1 0-7h5.5"/></svg>
+          <span>Live Simulation</span>
+          <span class="nav-pulse" id="navSimDot" title="Simulation status"></span>
+        </button>
+        <button class="nav-item" data-view="orders" type="button">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 12h6M9 16h4"/></svg>
+          <span>Orders</span>
+          <span class="nav-badge" id="navOrdersCount">0</span>
+        </button>
+        <button class="nav-item" data-view="fleet" type="button">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+          <span>Fleet</span>
+          <span class="nav-badge" id="navFleetCount">0</span>
+        </button>
+        <button class="nav-item" data-view="history" type="button">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg>
+          <span>Delivery History</span>
+        </button>
+        <button class="nav-item" data-view="analytics" type="button">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 16v-5M12 16V8M17 16v-3"/></svg>
+          <span>Analytics</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="source-card" id="sidebarDataSourceCard">
+          <div class="source-card-header">
+            <span class="source-dot offline" id="sidebarBackendDot"></span>
+            <span class="source-title" id="sidebarBackendTitle">C++ Engine Offline</span>
+          </div>
+          <p class="source-meta" id="sidebarDatasetMeta">Loading Islamabad CSV…</p>
+          <div class="source-dsa-tags">
+            <span>Graph</span>
+            <span>Dijkstra</span>
+            <span>Min/Max Heap</span>
+            <span>Linked List</span>
+          </div>
+        </div>
+        <button class="sidebar-settings-btn" id="sidebarSettingsBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09c-.658.003-1.25.396-1.51 1Z"/></svg>
+          <span>Settings &amp; API</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="main-area">
+      <!-- Top Header -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Toggle navigation">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+          </button>
+          <div class="topbar-title-group">
+            <div class="topbar-breadcrumb">
+              <span class="crumb-brand">CityRush</span>
+              <span class="crumb-sep">/</span>
+              <span class="crumb-mode">Automated Mode</span>
+            </div>
+            <h1 class="page-title" id="pageTitle">Live Delivery Simulation</h1>
+          </div>
+          <div class="location-pill" title="OpenStreetMap real-world sector bounds">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>Islamabad — F-6 / F-7</span>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="data-mode-badge preview" id="dataModeBadge" title="Data source indicator">
+            <span class="badge-dot"></span>
+            <span id="dataModeLabel">Dataset Preview · Backend Offline</span>
+          </div>
+
+          <div class="status-pill idle" id="headerSimStatus">
+            <span class="status-dot"></span>
+            <span id="headerSimStatusText">Idle</span>
+          </div>
+
+          <div class="clock-pill" title="Simulation elapsed time">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <span class="mono" id="headerElapsedTime">00:00:00</span>
+          </div>
+
+          <button class="icon-btn" id="openSettingsBtn" type="button" title="Settings &amp; Backend API" aria-label="Open Settings">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09c-.658.003-1.25.396-1.51 1Z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Scrollable View Container -->
+      <div class="workspace-body">
+        <!-- 6 Compact Statistics Cards (Always Visible Across Key Views) -->
+        <section class="stats-strip" aria-label="Simulation Statistics">
+          <article class="stat-card" data-stat="totalOrders">
+            <div class="stat-icon blue">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/></svg>
+            </div>
+            <div class="stat-body">
+              <span class="stat-value mono" id="statTotalOrders">—</span>
+              <span class="stat-label">Total Orders</span>
+            </div>
+          </article>
+
+          <article class="stat-card" data-stat="pendingOrders">
+            <div class="stat-icon amber">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            </div>
+            <div class="stat-body">
+              <span class="stat-value mono" id="statPendingOrders">—</span>
+              <span class="stat-label">Pending Orders</span>
+            </div>
+          </article>
+
+          <article class="stat-card" data-stat="activeDeliveries">
+            <div class="stat-icon cyan">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="5" r="2.2"/><path d="M8.5 19H14a3.5 3.5 0 0 0 0-7h-4a3.5 3.5 0 0 1 0-7h5.5"/></svg>
+            </div>
+            <div class="stat-body">
+              <span class="stat-value mono" id="statActiveDeliveries">—</span>
+              <span class="stat-label">Active Deliveries</span>
+            </div>
+          </article>
+
+          <article class="stat-card" data-stat="completedDeliveries">
+            <div class="stat-icon green">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+            </div>
+            <div class="stat-body">
+              <span class="stat-value mono" id="statCompletedDeliveries">—</span>
+              <span class="stat-label">Completed Deliveries</span>
+            </div>
+          </article>
+
+          <article class="stat-card" data-stat="availableVehicles">
+            <div class="stat-icon emerald">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+            </div>
+            <div class="stat-body">
+              <span class="stat-value mono" id="statAvailableVehicles">—</span>
+              <span class="stat-label">Available Vehicles</span>
+            </div>
+          </article>
+
+          <article class="stat-card" data-stat="totalDistance">
+            <div class="stat-icon slate">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="m3 17 6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>
+            </div>
+            <div class="stat-body">
+              <span class="stat-value mono" id="statTotalDistance">—</span>
+              <span class="stat-label">Distance Travelled</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- Data Integrity Banner -->
+        <div class="integrity-banner" id="integrityBanner">
+          <div class="integrity-banner-left">
+            <span class="banner-pill real">REAL CSV</span>
+            <span id="integrityBannerText">
+              Displaying real Islamabad F-6 / F-7 road network loaded from local CSV datasets. Live dispatch, Dijkstra routing &amp; vehicle telemetry require the Node.js/Express + C++ engine.
+            </span>
+          </div>
+          <div class="integrity-banner-actions">
+            <button class="btn-link" id="bannerToggleDemoBtn" type="button">Enable UI Preview</button>
+            <button class="btn-link secondary" id="bannerConfigApiBtn" type="button">Connect Engine</button>
+          </div>
+        </div>
+
+        <!-- VIEW: LIVE SIMULATION (Default Active) -->
+        <section class="view-panel active" id="view-simulation">
+          <div class="sim-layout">
+            <!-- Central Interactive Map Card -->
+            <div class="panel map-panel">
+              <div class="panel-header map-header">
+                <div class="panel-title-wrap">
+                  <h2>Islamabad F-6 / F-7 Road Network</h2>
+                  <span class="panel-subtitle mono" id="mapDatasetSummary">Initializing projection…</span>
+                </div>
+                <div class="map-toolbar">
+                  <div class="layer-toggle-group" role="group" aria-label="Map Layers">
+                    <button class="chip-toggle active" data-layer="places" type="button" title="Toggle pickup places (places.csv)">Places</button>
+                    <button class="chip-toggle active" data-layer="customers" type="button" title="Toggle customer homes (customers.csv)">Customers</button>
+                    <button class="chip-toggle" data-layer="nodes" type="button" title="Toggle road vertices (nodes.csv)">Nodes</button>
+                    <button class="chip-toggle" data-layer="arrows" type="button" title="Toggle directed road arrows">Directions</button>
+                    <button class="chip-toggle active" data-layer="routes" type="button" title="Toggle Dijkstra route highlights">Routes</button>
+                  </div>
+                  <div class="map-search-wrap">
+                    <input type="text" id="mapQuickSearch" class="map-search-input" placeholder="Find place or customer…" autocomplete="off" />
+                    <div class="map-search-results hidden" id="mapSearchResults"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="map-stage" id="mapStage">
+                <canvas id="cityMapCanvas"></canvas>
+
+                <!-- Floating Map Overlay: Coordinates & Scale -->
+                <div class="map-hud-top-left">
+                  <div class="map-proj-chip">
+                    <span class="mono" id="mapCursorCoords">33.7178°N, 73.0572°E</span>
+                    <span class="sep">·</span>
+                    <span id="mapZoomReadout" class="mono">100%</span>
+                  </div>
+                </div>
+
+                <!-- Floating Map Controls -->
+                <div class="map-controls" role="group" aria-label="Map Zoom Controls">
+                  <button class="map-ctrl-btn" id="mapZoomInBtn" type="button" title="Zoom In (+)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 5v14M5 12h14"/></svg>
+                  </button>
+                  <button class="map-ctrl-btn" id="mapZoomOutBtn" type="button" title="Zoom Out (−)">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14"/></svg>
+                  </button>
+                  <button class="map-ctrl-btn" id="mapResetBtn" type="button" title="Reset Map View">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+                  </button>
+                  <button class="map-ctrl-btn" id="mapFitSectorBtn" type="button" title="Focus F-6 / F-7 Core">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>
+                  </button>
+                </div>
+
+                <!-- Floating Map Legend -->
+                <div class="map-legend collapsed" id="mapLegend">
+                  <div class="legend-header">
+                    <span>Legend</span>
+                    <button class="legend-toggle-btn" id="legendToggleBtn" type="button" title="Toggle legend">+</button>
+                  </div>
+                  <div class="legend-body">
+                    <div class="legend-group">
+                      <div class="legend-row"><span class="line-swatch trunk"></span><span>Trunk / Primary</span></div>
+                      <div class="legend-row"><span class="line-swatch secondary"></span><span>Secondary / Tertiary</span></div>
+                      <div class="legend-row"><span class="line-swatch residential"></span><span>Residential / Unclassified</span></div>
+                      <div class="legend-row"><span class="line-swatch service"></span><span>Service / Living Street</span></div>
+                    </div>
+                    <div class="legend-divider"></div>
+                    <div class="legend-group">
+                      <div class="legend-row"><span class="dot-swatch pickup"></span><span>Pickup Place (274)</span></div>
+                      <div class="legend-row"><span class="dot-swatch customer"></span><span>Customer Home (20)</span></div>
+                      <div class="legend-row"><span class="dot-swatch vehicle"></span><span>Vehicle (C++ Engine)</span></div>
+                      <div class="legend-row"><span class="line-swatch route-active"></span><span>Active Dijkstra Route</span></div>
+                      <div class="legend-row"><span class="line-swatch route-complete"></span><span>Completed Route</span></div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Floating Entity Inspector -->
+                <div class="map-inspector hidden" id="mapInspector" role="dialog" aria-label="Selected entity details">
+                  <div class="inspector-header">
+                    <span class="inspector-kind" id="inspectorKind">Place</span>
+                    <button class="inspector-close" id="inspectorCloseBtn" type="button" aria-label="Close inspector">×</button>
+                  </div>
+                  <h3 class="inspector-title" id="inspectorTitle">—</h3>
+                  <div class="inspector-grid" id="inspectorBody"></div>
+                  <div class="inspector-footer" id="inspectorFooter"></div>
+                </div>
+
+                <!-- Map Loading Overlay -->
+                <div class="map-loading-overlay" id="mapLoadingOverlay">
+                  <div class="spinner"></div>
+                  <p>Loading real Islamabad F-6 / F-7 CSV datasets…</p>
+                  <span class="mono">nodes.csv · roads.csv · places.csv · customers.csv</span>
+                </div>
+              </div>
+
+              <!-- Simulation Controls Bar Below Map -->
+              <div class="sim-controls-bar">
+                <div class="sim-btn-group">
+                  <button class="btn btn-primary" id="btnSimStart" type="button">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                    <span>Start Simulation</span>
+                  </button>
+                  <button class="btn btn-secondary" id="btnSimPause" type="button" disabled>
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>
+                    <span>Pause</span>
+                  </button>
+                  <button class="btn btn-secondary" id="btnSimResume" type="button" disabled>
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                    <span>Resume</span>
+                  </button>
+                  <button class="btn btn-danger-ghost" id="btnSimReset" type="button" disabled>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+                    <span>Reset</span>
+                  </button>
+                </div>
+
+                <div class="sim-readouts">
+                  <div class="sim-readout">
+                    <span class="readout-label">Status</span>
+                    <span class="readout-value" id="ctrlSimStatus">Idle</span>
+                  </div>
+                  <div class="sim-readout">
+                    <span class="readout-label">Elapsed</span>
+                    <span class="readout-value mono" id="ctrlSimElapsed">00:00:00</span>
+                  </div>
+                  <div class="sim-readout">
+                    <span class="readout-label">In Progress</span>
+                    <span class="readout-value mono cyan" id="ctrlSimActive">0</span>
+                  </div>
+                  <div class="sim-readout">
+                    <span class="readout-label">Completed</span>
+                    <span class="readout-value mono green" id="ctrlSimCompleted">0</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Inspector Column: Tabbed Orders / Fleet / Activity -->
+            <div class="sim-side-column">
+              <div class="panel side-tabs-panel">
+                <div class="side-tab-bar" role="tablist">
+                  <button class="side-tab active" data-side-tab="orders" role="tab" type="button">
+                    Orders <span class="tab-count" id="sideTabOrdersCount">0</span>
+                  </button>
+                  <button class="side-tab" data-side-tab="fleet" role="tab" type="button">
+                    Fleet <span class="tab-count" id="sideTabFleetCount">0</span>
+                  </button>
+                  <button class="side-tab" data-side-tab="events" role="tab" type="button">
+                    Activity <span class="tab-count" id="sideTabEventsCount">0</span>
+                  </button>
+                </div>
+
+                <!-- Orders Quick Panel -->
+                <div class="side-tab-pane active" id="side-pane-orders">
+                  <div class="compact-filters">
+                    <input type="search" id="sideOrderSearch" class="field-input" placeholder="Search ID, customer, place…" />
+                    <div class="filter-row">
+                      <select id="sideOrderStatusFilter" class="field-select" aria-label="Filter orders by status">
+                        <option value="all">All Statuses</option>
+                        <option value="Waiting">Waiting</option>
+                        <option value="Assigned">Assigned</option>
+                        <option value="Picked Up">Picked Up</option>
+                        <option value="Completed">Completed</option>
+                      </select>
+                      <select id="sideOrderPriorityFilter" class="field-select" aria-label="Filter orders by priority">
+                        <option value="all">All Priorities</option>
+                        <option value="High">High</option>
+                        <option value="Medium">Medium</option>
+                        <option value="Low">Low</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="scroll-list" id="sideOrdersList"></div>
+                </div>
+
+                <!-- Fleet Quick Panel -->
+                <div class="side-tab-pane" id="side-pane-fleet">
+                  <div class="fleet-hint">Select a vehicle to highlight its marker and assigned C++ route on the map.</div>
+                  <div class="scroll-list" id="sideFleetList"></div>
+                </div>
+
+                <!-- Live Activity Event Log -->
+                <div class="side-tab-pane" id="side-pane-events">
+                  <div class="event-toolbar">
+                    <span class="event-toolbar-label">Engine &amp; System Events</span>
+                    <button class="btn-tiny" id="clearEventsBtn" type="button">Clear</button>
+                  </div>
+                  <div class="scroll-list event-list" id="sideEventList"></div>
+                </div>
+              </div>
+
+              <!-- Selected Order Detail Drawer (Compact) -->
+              <div class="panel order-detail-card hidden" id="sideOrderDetail">
+                <div class="panel-header compact">
+                  <h3 id="orderDetailTitle">Order Details</h3>
+                  <button class="inspector-close" id="closeOrderDetailBtn" type="button">×</button>
+                </div>
+                <div class="detail-body" id="orderDetailBody"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW: OVERVIEW -->
+        <section class="view-panel" id="view-overview">
+          <div class="overview-grid">
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2>Real Islamabad Dataset Summary</h2>
+                  <p class="panel-subtitle">Loaded directly from supplied OpenStreetMap CSV files</p>
+                </div>
+                <span class="banner-pill real">VERIFIED CSV</span>
+              </div>
+              <div class="dataset-kpi-grid" id="overviewDatasetGrid"></div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2>Backend &amp; C++ DSA Architecture</h2>
+                  <p class="panel-subtitle">Authoritative algorithms remain in C++; frontend only visualizes</p>
+                </div>
+                <span class="banner-pill neutral" id="overviewEnginePill">Awaiting Engine</span>
+              </div>
+              <div class="dsa-architecture-list">
+                <div class="dsa-item">
+                  <span class="dsa-tag">Graph</span>
+                  <div>
+                    <strong>Adjacency-List Road Network</strong>
+                    <p>Directed F-6 / F-7 graph loaded from <code>nodes.csv</code> &amp; <code>roads.csv</code>.</p>
+                  </div>
+                </div>
+                <div class="dsa-item">
+                  <span class="dsa-tag">Dijkstra</span>
+                  <div>
+                    <strong>Shortest-Path Engine</strong>
+                    <p>Returns exact sequence of road <code>node_id</code>s; map projects and renders polylines.</p>
+                  </div>
+                </div>
+                <div class="dsa-item">
+                  <span class="dsa-tag">Queue / Heap</span>
+                  <div>
+                    <strong>Order Dispatch Structures</strong>
+                    <p>Circular queue, max heap (priority selection), and hash table for O(1) lookup.</p>
+                  </div>
+                </div>
+                <div class="dsa-item">
+                  <span class="dsa-tag">Linked List</span>
+                  <div>
+                    <strong>Vehicle Fleet Registry</strong>
+                    <p>Singly linked list tracking availability, current node, and active assignments.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2>Road Type Distribution</h2>
+                  <p class="panel-subtitle">Computed from real <code>roads.csv</code> edges</p>
+                </div>
+              </div>
+              <div class="bar-chart-list" id="overviewRoadBreakdown"></div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2>Pickup Place Categories</h2>
+                  <p class="panel-subtitle">Computed from real <code>places.csv</code> entries</p>
+                </div>
+              </div>
+              <div class="bar-chart-list" id="overviewPlaceBreakdown"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- VIEW: ORDERS (Expanded) -->
+        <section class="view-panel" id="view-orders">
+          <div class="panel full-view-panel">
+            <div class="panel-header">
+              <div>
+                <h2>Order Management</h2>
+                <p class="panel-subtitle">Queue, priority heap, and dispatch state received from the C++ engine</p>
+              </div>
+              <div class="header-filters">
+                <input type="search" id="fullOrderSearch" class="field-input wide" placeholder="Search order ID, customer, pickup or drop-off…" />
+                <select id="fullOrderStatusFilter" class="field-select">
+                  <option value="all">All Statuses</option>
+                  <option value="Waiting">Waiting</option>
+                  <option value="Assigned">Assigned</option>
+                  <option value="Picked Up">Picked Up</option>
+                  <option value="Completed">Completed</option>
+                </select>
+                <select id="fullOrderPriorityFilter" class="field-select">
+                  <option value="all">All Priorities</option>
+                  <option value="High">High</option>
+                  <option value="Medium">Medium</option>
+                  <option value="Low">Low</option>
+                </select>
+              </div>
+            </div>
+            <div class="orders-grid-container" id="fullOrdersContainer"></div>
+          </div>
+        </section>
+
+        <!-- VIEW: FLEET (Expanded) -->
+        <section class="view-panel" id="view-fleet">
+          <div class="panel full-view-panel">
+            <div class="panel-header">
+              <div>
+                <h2>Fleet Management</h2>
+                <p class="panel-subtitle">Vehicles managed by the C++ singly linked list</p>
+              </div>
+              <div class="header-filters">
+                <select id="fleetStatusFilter" class="field-select">
+                  <option value="all">All Vehicles</option>
+                  <option value="Available">Available</option>
+                  <option value="Busy">Busy</option>
+                  <option value="Completing">Completing</option>
+                </select>
+              </div>
+            </div>
+            <div class="fleet-cards-grid" id="fullFleetContainer"></div>
+          </div>
+        </section>
+
+        <!-- VIEW: DELIVERY HISTORY -->
+        <section class="view-panel" id="view-history">
+          <div class="panel full-view-panel">
+            <div class="panel-header">
+              <div>
+                <h2>Delivery History</h2>
+                <p class="panel-subtitle">Completed deliveries recorded by the C++ engine</p>
+              </div>
+              <div class="header-filters">
+                <input type="search" id="historySearch" class="field-input wide" placeholder="Filter by order ID, vehicle, pickup or customer…" />
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Order ID</th>
+                    <th>Vehicle ID</th>
+                    <th>Pickup Location</th>
+                    <th>Drop-off Location</th>
+                    <th>Distance</th>
+                    <th>Status</th>
+                    <th>Data Source</th>
+                  </tr>
+                </thead>
+                <tbody id="historyTableBody"></tbody>
+              </table>
+            </div>
+            <div id="historyEmptyState" class="empty-state hidden"></div>
+          </div>
+        </section>
+
+        <!-- VIEW: ANALYTICS -->
+        <section class="view-panel" id="view-analytics">
+          <div class="analytics-grid">
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2>Orders Status Breakdown</h2>
+                  <p class="panel-subtitle">Completed vs. active vs. waiting orders</p>
+                </div>
+                <span class="banner-pill neutral" id="analyticsSourceBadge">No Engine Data</span>
+              </div>
+              <div class="chart-box">
+                <canvas id="chartOrdersDonut" width="420" height="230"></canvas>
+                <div class="chart-overlay-empty hidden" id="chartOrdersEmpty">
+                  Connect C++ engine (or enable UI Preview in Settings) to view order metrics.
+                </div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2>Vehicle Utilization</h2>
+                  <p class="panel-subtitle">Available vs. busy vs. completing vehicles</p>
+                </div>
+              </div>
+              <div class="chart-box">
+                <canvas id="chartFleetBars" width="420" height="230"></canvas>
+                <div class="chart-overlay-empty hidden" id="chartFleetEmpty">
+                  Fleet utilization updates strictly from live backend vehicle records.
+                </div>
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2>Total Distance &amp; Throughput</h2>
+                  <p class="panel-subtitle">Cumulative distance travelled by completed deliveries</p>
+                </div>
+              </div>
+              <div class="analytics-metric-stack" id="analyticsThroughputMetrics"></div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2>Road Network Composition (Real CSV)</h2>
+                  <p class="panel-subtitle">Edge length &amp; counts from Islamabad F-6 / F-7 dataset</p>
+                </div>
+                <span class="banner-pill real">REAL CSV</span>
+              </div>
+              <div class="chart-box">
+                <canvas id="chartRoadTypes" width="460" height="230"></canvas>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings & Backend API Modal -->
+  <div class="modal-backdrop hidden" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="settingsModalTitle">Settings &amp; Backend Integration</h2>
+          <p class="panel-subtitle">Configure API endpoint, map layers, and optional UI preview</p>
+        </div>
+        <button class="inspector-close" id="closeSettingsBtn" type="button" aria-label="Close settings">×</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="settings-section">
+          <h3>Node.js / Express Backend Connection</h3>
+          <p class="settings-hint">
+            Placeholder REST endpoints in <code>js/api.js</code> expect a Node.js/Express bridge wrapping the C++ engine.
+            If offline, CityRush safely renders the real local CSV datasets.
+          </p>
+          <div class="input-action-row">
+            <input type="url" id="backendUrlInput" class="field-input" value="http://localhost:3000/api" placeholder="http://localhost:3000/api" />
+            <button class="btn btn-primary" id="testConnectionBtn" type="button">Test &amp; Connect</button>
+          </div>
+          <div class="connection-status-line" id="modalConnectionStatus">Status: Offline — serving local CSV dataset preview</div>
+        </div>
+
+        <div class="settings-section">
+          <h3>Data Integrity Mode</h3>
+          <label class="toggle-row">
+            <div>
+              <strong>Temporary UI Preview Data</strong>
+              <span>Populates sample orders, vehicles, events &amp; history strictly labeled <em>DEMO PREVIEW</em> to test UI filters. Does <strong>not</strong> run Dijkstra or invent routes.</span>
+            </div>
+            <input type="checkbox" id="toggleDemoMode" class="switch-input" />
+          </label>
+        </div>
+
+        <div class="settings-section">
+          <h3>Map Display Options</h3>
+          <div class="settings-checkbox-grid">
+            <label class="check-row"><input type="checkbox" id="settingShowPlaces" checked /> Pickup places (274)</label>
+            <label class="check-row"><input type="checkbox" id="settingShowCustomers" checked /> Customer homes (20)</label>
+            <label class="check-row"><input type="checkbox" id="settingShowNodes" /> Road vertices (3,772)</label>
+            <label class="check-row"><input type="checkbox" id="settingShowArrows" /> Directed edge arrows</label>
+            <label class="check-row"><input type="checkbox" id="settingShowLabels" checked /> Place/customer labels on zoom</label>
+            <label class="check-row"><input type="checkbox" id="settingShowRoutes" checked /> Highlighted Dijkstra routes</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="saveSettingsBtn" type="button">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- Modular Vanilla JS Application -->
+  <script src="js/api.js"></script>
+  <script src="js/demo-preview.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/simulation.js"></script>
+  <script src="js/orders.js"></script>
+  <script src="js/vehicles.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
