@@ -22,8 +22,9 @@
   }
 
   class FleetPanel {
-    constructor({ onSelectVehicle } = {}) {
+    constructor({ onSelectVehicle, onRemoveVehicle } = {}) {
       this.onSelectVehicle = onSelectVehicle || (() => {});
+      this.onRemoveVehicle = onRemoveVehicle || (() => {});
       this.vehicles = [];
       this.selectedVehicleId = null;
       this.statusFilter = 'all';
@@ -74,6 +75,7 @@
             <span>Driver</span><span>${escapeHtml(v.driverName || '—')}</span>
             <span>Location</span><span>${escapeHtml(v.currentLocation || (v.currentNodeId ? `Node ${v.currentNodeId}` : 'Awaiting GPS/node'))}</span>
             <span>Order</span><span class="mono">${v.assignedOrderId ? escapeHtml(v.assignedOrderId) : 'None'}</span>
+            ${!v.isPreview && v.status === 'Available' ? `<span>Action</span><button type="button" class="btn-tiny" data-remove-vehicle="${escapeHtml(v.id)}">Remove</button>` : ''}
           </div>
         </article>`;
     }
@@ -98,6 +100,12 @@
 
     _attachCardClicks(container) {
       if (!container) return;
+      container.querySelectorAll('[data-remove-vehicle]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          this.onRemoveVehicle(btn.getAttribute('data-remove-vehicle'));
+        });
+      });
       container.querySelectorAll('[data-vehicle-id]').forEach((el) => {
         el.addEventListener('click', () => {
           const id = el.getAttribute('data-vehicle-id');
