@@ -1,0 +1,9 @@
+{
+  "name": "cityrush-backend-bridge",
+  "version": "1.0.0",
+  "description": "Zero-dependency Node.js HTTP & SSE API bridge connecting the CityRush frontend to the existing C++ DSA engine.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
