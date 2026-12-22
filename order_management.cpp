@@ -1,5 +1,6 @@
 
-#include "Order.h"
+#include "OrderInternal.h"
+#include "DeliveryHistory.h"
 #include <iostream>
 using namespace std;
 
@@ -17,8 +18,9 @@ void displayStatus(OrderStatus status){
 }
 
 // 2. Circular Queue Implementation
-const int SIZE = 100;
+const int SIZE = ORDER_QUEUE_CAPACITY;
 
+const int TABLE_SIZE = ORDER_CAPACITY;
 Order orders[SIZE];
 int front = -1;
 int rear = -1;
@@ -32,6 +34,12 @@ bool isFull(){
 }
 
 void enqueue(Order order){
+    const Order* stored = findOrderByID(order.orderID);
+    if(stored == NULL || stored->status != WAITING || hasPendingOrder(order.orderID)){
+        cout << "Order cannot be queued!" << endl;
+        return;
+    }
+    order = *stored;
     if(isFull()){
         cout << "Queue is full. Cannot add more orders." << endl;
         return;
@@ -64,36 +72,29 @@ bool dequeue(Order &removedOrder){
 }
 
 void displayOrders(){
-    if(isEmpty()){
-        cout << "Queue is empty. No orders to display." << endl;
-        return;
+    extern Order hashTable[];
+    extern int status[];
+    bool found = false;
+    for(int i = 0; i < TABLE_SIZE; i++){
+        if(status[i] != 1)
+            continue;
+        found = true;
+        Order order = hashTable[i];
+        cout << "Order ID: " << order.orderID
+             << ", Customer ID: " << order.customerID
+             << ", Pickup Place ID: " << order.pickupPlaceID
+             << ", Pickup Node: " << order.pickupLocation
+             << ", Dropoff Node: " << order.dropoffLocation
+             << ", Priority: " << order.priority << ", Status: ";
+        displayStatus(order.status);
+        cout << ", Assigned Vehicle: " << order.assignedVehicleID << endl;
     }
-
-    int i = front;
-
-    while(true){
-        cout << "Order ID: " << orders[i].orderID
-             << ", Pickup Location: " << orders[i].pickupLocation
-             << ", Dropoff Location: " << orders[i].dropoffLocation
-             << ", Priority: " << orders[i].priority
-             << ", Status: ";
-
-        displayStatus(orders[i].status);
-
-        cout << ", Assigned Vehicle: "
-             << orders[i].assignedVehicleID << endl;
-
-        if(i == rear){
-            break;
-        }
-
-        i = (i + 1) % SIZE;
-    }
+    if(!found)
+        cout << "No orders to display." << endl;
 }
 
-
 // 3. Max Heap Implementation for Priority Queue
-Order heap[100];
+Order heap[ORDER_HEAP_CAPACITY];
 int heapSize = 0;
 
 // Higher priority comes first.
@@ -130,8 +131,14 @@ void heapifyUp(int i){
 }
 
 void insertMaxHeap(Order order){
+    const Order* stored = findOrderByID(order.orderID);
+    if(stored == NULL || stored->status != WAITING || hasPendingOrder(order.orderID)){
+        cout << "Order cannot enter the heap!" << endl;
+        return;
+    }
+    order = *stored;
 
-    if(heapSize == 100){
+    if(heapSize == ORDER_HEAP_CAPACITY){
         cout << "Heap is full. Cannot add more orders." << endl;
         return;
     }
@@ -205,7 +212,6 @@ bool removeMaxHeap(Order &removedOrder){
 
 
 // 4. Hash Table Implementation for Order Lookup
-const int TABLE_SIZE = 211;
 const int MAX_PROBES = 106;
 
 Order hashTable[TABLE_SIZE];
@@ -213,7 +219,9 @@ Order hashTable[TABLE_SIZE];
 // 0 = Empty, 1 = Occupied, 2 = Deleted
 int status[TABLE_SIZE] = {0};
 
-Order* findOrderByID(int orderID){
+Order* findStoredOrder(int orderID){
+    if(orderID <= 0)
+        return NULL;
 
     int index = orderID % TABLE_SIZE;
     int i = 0;
@@ -237,11 +245,27 @@ Order* findOrderByID(int orderID){
     return NULL;
 }
 
-void insertHashTable(Order order){
+const Order* findOrderByID(int orderID){
+    return findStoredOrder(orderID);
+}
 
-    if(findOrderByID(order.orderID) != NULL){
+bool insertHashTable(Order order){
+    if(order.orderID <= 0){
+        cout << "Order ID must be positive!" << endl;
+        return false;
+    }
+
+    if(order.status != WAITING || order.assignedVehicleID != -1){
+        cout << "New orders must be waiting and unassigned!" << endl;
+        return false;
+    }
+    if(searchHistory(order.orderID) != NULL){
+        cout << "Order ID already exists in delivery history!" << endl;
+        return false;
+    }
+    if(findStoredOrder(order.orderID) != NULL){
         cout << "Order already exists in hash table!" << endl;
-        return;
+        return false;
     }
 
     int index = order.orderID % TABLE_SIZE;
@@ -264,7 +288,7 @@ void insertHashTable(Order order){
 
             hashTable[newIndex] = order;
             status[newIndex] = 1;
-            return;
+            return true;
         }
 
         i++;
@@ -273,15 +297,16 @@ void insertHashTable(Order order){
     if(firstDeleted != -1){
         hashTable[firstDeleted] = order;
         status[firstDeleted] = 1;
-        return;
+        return true;
     }
 
-    cout << "Hash Table is full. Cannot add more orders." << endl;
+    cout << "Hash Table cannot accept this order." << endl;
+    return false;
 }
 
 void searchHashTable(int orderID){
 
-    Order* foundOrder = findOrderByID(orderID);
+    const Order* foundOrder = findOrderByID(orderID);
 
     if(foundOrder == NULL){
         cout << "Order with ID " << orderID << " not found." << endl;
@@ -300,36 +325,61 @@ void searchHashTable(int orderID){
          << foundOrder->assignedVehicleID << endl;
 }
 
-void deleteHashTable(int orderID){
-
-    int index = orderID % TABLE_SIZE;
-    int i = 0;
-
-    while(i < MAX_PROBES){
-
-        int newIndex = (index + i*i) % TABLE_SIZE;
-
-        if(status[newIndex] == 0){
-            cout << "Order with ID " << orderID
-                 << " not found in hash table." << endl;
-            return;
+bool hasPendingOrder(int orderID){
+    if(front != -1){
+        int i = front;
+        while(true){
+            if(orders[i].orderID == orderID)
+                return true;
+            if(i == rear)
+                break;
+            i = (i + 1) % SIZE;
         }
-
-        if(status[newIndex] == 1 &&
-           hashTable[newIndex].orderID == orderID){
-
-            status[newIndex] = 2;
-
-            cout << "Order with ID " << orderID
-                 << " deleted from hash table." << endl;
-            return;
-        }
-
-        i++;
     }
+    for(int i = 0; i < heapSize; i++)
+        if(heap[i].orderID == orderID)
+            return true;
+    return false;
+}
 
-    cout << "Order with ID " << orderID
-         << " not found in hash table." << endl;
+void removePendingOrder(int orderID){
+    if(front != -1){
+        int count = (rear - front + SIZE) % SIZE + 1;
+        for(int i = 0; i < count; i++){
+            Order order;
+            dequeue(order);
+            if(order.orderID != orderID)
+                enqueue(order);
+        }
+    }
+    int count = 0;
+    for(int i = 0; i < heapSize; i++){
+        if(heap[i].orderID != orderID)
+            heap[count++] = heap[i];
+    }
+    heapSize = count;
+    for(int i = heapSize / 2 - 1; i >= 0; i--)
+        heapifyDown(i);
+}
+
+void deleteHashTable(int orderID){
+    Order* order = findStoredOrder(orderID);
+    if(order == NULL){
+        cout << "Order not found in hash table." << endl;
+        return;
+    }
+    if(order->status != COMPLETED || searchHistory(orderID) == NULL || hasPendingOrder(orderID)){
+        cout << "Only completed, recorded orders can be removed!" << endl;
+        return;
+    }
+    int index = orderID % TABLE_SIZE;
+    for(int i = 0; i < MAX_PROBES; i++){
+        int newIndex = (index + i*i) % TABLE_SIZE;
+        if(status[newIndex] == 1 && hashTable[newIndex].orderID == orderID){
+            status[newIndex] = 2;
+            return;
+        }
+    }
 }
 
 void displayHashTable(){
@@ -360,109 +410,39 @@ void displayHashTable(){
 void processQueueToHeap(){
 
     Order order;
+    int transferred = 0;
 
-    while(!isEmpty() && heapSize < 100){
+    while(!isEmpty() && heapSize < ORDER_HEAP_CAPACITY){
 
         if(dequeue(order)){
             insertMaxHeap(order);
+            transferred++;
         }
     }
 
-    cout << "Orders transferred from Queue to Max Heap." << endl;
+    int remaining = isEmpty() ? 0 : (rear - front + SIZE) % SIZE + 1;
+    cout << transferred << " orders transferred to MaxHeap, " << remaining << " orders remain in queue." << endl;
 }
 
 
-// 6. Updating Order Copies
-void updateOrderCopies(Order order){
-
-    // Update Hash Table
-    Order* foundOrder = findOrderByID(order.orderID);
-
-    if(foundOrder != NULL){
-        *foundOrder = order;
-    }
-
-    // Update Circular Queue
+// Synchronize pending copies from the stored order only.
+void syncOrderCopies(int orderID){
+    const Order* order = findOrderByID(orderID);
+    if(order == NULL)
+        return;
     if(front != -1){
-
         int i = front;
-
         while(true){
-
-            if(orders[i].orderID == order.orderID){
-                orders[i] = order;
-            }
-
-            if(i == rear){
+            if(orders[i].orderID == orderID)
+                orders[i] = *order;
+            if(i == rear)
                 break;
-            }
-
             i = (i + 1) % SIZE;
         }
     }
-
-    // Update Max Heap
-    for(int i = 0; i < heapSize; i++){
-
-        if(heap[i].orderID == order.orderID){
-            heap[i] = order;
-        }
-    }
-
-    // Restore Max Heap after possible priority/deadline changes
-    for(int i = heapSize / 2 - 1; i >= 0; i--){
+    for(int i = 0; i < heapSize; i++)
+        if(heap[i].orderID == orderID)
+            heap[i] = *order;
+    for(int i = heapSize / 2 - 1; i >= 0; i--)
         heapifyDown(i);
-    }
-}
-
-// 7. Update Order Status in all data structures
-bool updateOrderStatus(int orderID, OrderStatus newStatus){
-
-    // Find the original order in Hash Table
-    Order* foundOrder = findOrderByID(orderID);
-
-    if(foundOrder == NULL){
-        cout << "Order not found!" << endl;
-        return false;
-    }
-
-    // Update its status
-    foundOrder->status = newStatus;
-
-    // Synchronize other copies
-    updateOrderCopies(*foundOrder);
-
-    cout << "Order " << orderID << " status updated successfully." << endl;
-
-    return true;
-}
-
-// 8. Assign Vehicle to Order
-bool assignVehicleToOrder(int orderID, int vehicleID){
-
-    Order* foundOrder = findOrderByID(orderID);
-
-    // check if order exists
-    if(foundOrder == NULL){
-        cout << "Order not found!" << endl;
-        return false;
-    }
-
-    // Check if order is eligible for assignment
-    if(foundOrder->assignedVehicleID != -1 ||
-       foundOrder->status != WAITING){
-
-        cout << "Order cannot be assigned!" << endl;
-        return false;
-    }
-
-    foundOrder->assignedVehicleID = vehicleID;
-    foundOrder->status = ASSIGNED;
-
-    updateOrderCopies(*foundOrder);
-
-    cout << "Vehicle " << vehicleID
-         << " assigned to Order " << orderID << "." << endl;
-
-    return true;
 }

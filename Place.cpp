@@ -1,7 +1,11 @@
 #include "Place.h"
+#include "Graph.h"
 #include <iostream>
 #include <fstream>
 #include <sstream>
+#include "CsvValues.h"
+#include <algorithm>
+#include <stdexcept>
 using namespace std;
 
 const int SIZE = 300;
@@ -18,45 +22,87 @@ bool loadPlaces(){
         return false;
     }
 
+    placeCount = 0;
     string line;
 
     // Skip header
     getline(file, line);
 
-    while (getline(file, line) && placeCount < SIZE){
-        stringstream ss(line);
-        string value;
+    int row = 1;
+    while (getline(file, line)){
+        if(placeCount >= SIZE){
+            cout << "Too many places in places.csv!" << endl;
+            placeCount = 0;
+            return false;
+        }
+        row++;
+        try{
+            if(count(line.begin(), line.end(), ',') < 6)
+                throw invalid_argument("Missing fields");
+            stringstream ss(line);
+            string value;
 
-        Place p;
+            Place p;
 
-        getline(ss, value, ',');
-        p.placeID = stoi(value);
+            getline(ss, value, ',');
+            p.placeID = readInt(value);
+            if(p.placeID <= 0)
+                throw invalid_argument("Invalid place ID");
+            for(int i = 0; i < placeCount; i++)
+                if(places[i].placeID == p.placeID)
+                    throw invalid_argument("Duplicate place ID");
 
-        getline(ss, p.placeName, ',');
+            getline(ss, p.placeName, ',');
 
-        getline(ss, value, ',');
-        p.latitude = stod(value);
+            getline(ss, value, ',');
+            p.latitude = readNumber(value);
 
-        getline(ss, value, ',');
-        p.longitude = stod(value);
+            getline(ss, value, ',');
+            p.longitude = readNumber(value);
 
-        getline(ss, value, ',');
-        p.nodeID = stoll(value);
+            getline(ss, value, ',');
+            p.nodeID = readID(value);
 
-        getline(ss, p.placeType, ',');
+            getline(ss, p.placeType, ',');
 
-        getline(ss, value, ',');
-        p.nearestDistance = stod(value);
+            getline(ss, value, ',');
+            p.nearestDistance = readNumber(value);
 
-        places[placeCount] = p;
-        placeCount++;
+            places[placeCount] = p;
+            placeCount++;
+        }catch(const exception&){
+            cout << "Invalid places.csv row " << row << endl;
+            placeCount = 0;
+            return false;
+        }
     }
 
     file.close();
 
+    if(placeCount == 0){
+        cout << "No places loaded!" << endl;
+        return false;
+    }
     cout << placeCount << " places loaded successfully!" << endl;
 
     return true;
+}
+
+bool validatePlaceNodes(RoadNode* nodes, int totalNodes){
+    for(int i = 0; i < placeCount; i++){
+        bool found = false;
+        for(int j = 0; j < totalNodes; j++){
+            if(nodes[j].id == places[i].nodeID){
+                found = true;
+                break;
+            }
+        }
+        if(!found){
+            cout << "Invalid node for place " << places[i].placeID << endl;
+            return false;
+        }
+    }
+    return placeCount > 0;
 }
 
 // Display all places

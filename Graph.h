@@ -59,55 +59,55 @@ public:
     head[u] = newNode;
     }
 
+private:
+    friend class RoadBlockStack;
+
     bool blockRoad(int from, int to)
     {
-        if (from < 0 || from >= V || to < 0 || to >= V)
+        if(from < 0 || from >= V || to < 0 || to >= V)
             return false;
-
+        bool changed = false;
         Node* temp = head[from];
-
-        while (temp != NULL)
-        {
-            if (temp->vertex == to)
-            {
-                if (temp->blocked)
-                    return false;
-
+        while(temp != NULL){
+            if(temp->vertex == to && !temp->blocked){
                 temp->blocked = true;
-                return true;
+                changed = true;
             }
-
             temp = temp->next;
         }
-
-        return false;
+        return changed;
     }
-
 
     bool unblockRoad(int from, int to)
     {
-        if (from < 0 || from >= V || to < 0 || to >= V)
+        if(from < 0 || from >= V || to < 0 || to >= V)
             return false;
-
+        bool changed = false;
         Node* temp = head[from];
-
-        while (temp != NULL)
-        {
-            if (temp->vertex == to)
-            {
-                if (!temp->blocked)
-                    return false;
-
+        while(temp != NULL){
+            if(temp->vertex == to && temp->blocked){
                 temp->blocked = false;
-                return true;
+                changed = true;
             }
-
             temp = temp->next;
         }
-
-        return false;
+        return changed;
     }
 
+public:
+    double getRoadDistance(int from, int to)
+    {
+        if(from < 0 || from >= V || to < 0 || to >= V)
+            return -1;
+        double distance = 1e18;
+        Node* temp = head[from];
+        while(temp != NULL){
+            if(temp->vertex == to && !temp->blocked && temp->distanceKm < distance)
+                distance = temp->distanceKm;
+            temp = temp->next;
+        }
+        return distance == 1e18 ? -1 : distance;
+    }
 
     // Display adjacency list
     void display(){
@@ -390,6 +390,6 @@ int* getShortestPath(int source, int destination, int& pathLength)  //exposes th
 // Function declarations
 int loadNodes(RoadNode*& nodes);
 int findNodeIndex(RoadNode* nodes, int totalNodes, long long id);
-void loadRoads(Graph& graph, RoadNode* nodes, int totalNodes);
+bool loadRoads(Graph& graph, RoadNode* nodes, int totalNodes);
 
 #endif

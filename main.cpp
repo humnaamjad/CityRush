@@ -1,5 +1,6 @@
 
 #include "Graph.h"
+#include "RoadBlockStack.h"
 #include "Order.h"
 #include "Vehicle.h"
 #include "Place.h"
@@ -24,25 +25,29 @@ int main()
     {
         cout << "Could not load road nodes!" << endl;
         delete[] nodes;
-        return 0;
+        return 1;
     }
 
     Graph graph(totalNodes);
 
-    loadRoads(graph, nodes, totalNodes);
+    if(!loadRoads(graph, nodes, totalNodes)){
+        cout << "Could not load road network!" << endl;
+        delete[] nodes;
+        return 1;
+    }
 
-    if (!loadPlaces())
+    if (!loadPlaces() || !validatePlaceNodes(nodes, totalNodes))
     {
         cout << "Could not load places!" << endl;
         delete[] nodes;
-        return 0;
+        return 1;
     }
 
-    if (!loadCustomers())
+    if (!loadCustomers() || !validateCustomerNodes(nodes, totalNodes))
     {
         cout << "Could not load customers!" << endl;
         delete[] nodes;
-        return 0;
+        return 1;
     }
 
     cout << "\nCityRush data loaded successfully!\n";
@@ -75,6 +80,7 @@ int main()
 
         if (!(cin >> choice))
         {
+            if(cin.eof()) break;
             cout << "Invalid input! Enter a number.\n";
             cin.clear();
             cin.ignore(10000, '\n');
@@ -94,7 +100,11 @@ int main()
                 string driverName, vehicleType;
 
                 cout << "\nEnter Vehicle ID: ";
-                cin >> vehicleID;
+                if(!(cin >> vehicleID)){
+                    cout << "Invalid vehicle ID!\n";
+                    if(!cin.eof()){ cin.clear(); cin.ignore(10000, '\n'); }
+                    break;
+                }
 
                 cout << "Enter Driver Name: ";
                 cin.ignore(10000, '\n');
@@ -104,7 +114,11 @@ int main()
                 getline(cin, vehicleType);
 
                 cout << "Enter Current Graph Node Index: ";
-                cin >> currentNode;
+                if(!(cin >> currentNode)){
+                    cout << "Invalid node index!\n";
+                    if(!cin.eof()){ cin.clear(); cin.ignore(10000, '\n'); }
+                    break;
+                }
 
                 if (currentNode < 0 || currentNode >= totalNodes)
                 {
@@ -138,19 +152,49 @@ int main()
                 int placeID, customerID;
 
                 cout << "\nEnter Order ID: ";
-                cin >> newOrder.orderID;
+                if(!(cin >> newOrder.orderID) || newOrder.orderID <= 0){
+                    cout << "Invalid order ID!\n";
+                    if(cin.eof()) break;
+                    cin.clear();
+                    cin.ignore(10000, '\n');
+                    break;
+                }
 
                 cout << "Enter Pickup Place ID: ";
-                cin >> placeID;
+                if(!(cin >> placeID)){
+                    cout << "Invalid place ID!\n";
+                    if(cin.eof()) break;
+                    cin.clear();
+                    cin.ignore(10000, '\n');
+                    break;
+                }
 
                 cout << "Enter Customer ID: ";
-                cin >> customerID;
+                if(!(cin >> customerID)){
+                    cout << "Invalid customer ID!\n";
+                    if(cin.eof()) break;
+                    cin.clear();
+                    cin.ignore(10000, '\n');
+                    break;
+                }
 
                 cout << "Enter Order Priority: ";
-                cin >> newOrder.priority;
+                if(!(cin >> newOrder.priority)){
+                    cout << "Invalid priority!\n";
+                    if(cin.eof()) break;
+                    cin.clear();
+                    cin.ignore(10000, '\n');
+                    break;
+                }
 
                 cout << "Enter Order Deadline: ";
-                cin >> newOrder.deadline;
+                if(!(cin >> newOrder.deadline)){
+                    cout << "Invalid deadline!\n";
+                    if(cin.eof()) break;
+                    cin.clear();
+                    cin.ignore(10000, '\n');
+                    break;
+                }
 
                 newOrder.status = WAITING;
                 newOrder.assignedVehicleID = -1;
@@ -173,7 +217,8 @@ int main()
                     break;
                 }
 
-                insertHashTable(newOrder);
+                if(!insertHashTable(newOrder))
+                    break;
                 enqueue(newOrder);
 
                 cout << "\nOrder created successfully!\n";
@@ -201,9 +246,6 @@ int main()
             case 5:
             {
                 processQueueToHeap();
-
-                cout << "\nOrders transferred from queue to MaxHeap.\n";
-
                 break;
             }
 
@@ -256,9 +298,13 @@ int main()
                 int orderID;
 
                 cout << "\nEnter Order ID: ";
-                cin >> orderID;
+                if(!(cin >> orderID)){
+                    cout << "Invalid order ID!\n";
+                    if(!cin.eof()){ cin.clear(); cin.ignore(10000, '\n'); }
+                    break;
+                }
 
-                Order* order = findOrderByID(orderID);
+                const Order* order = findOrderByID(orderID);
 
                 if (order == NULL)
                 {
@@ -288,9 +334,13 @@ int main()
                 int orderID;
 
                 cout << "\nEnter Order ID: ";
-                cin >> orderID;
+                if(!(cin >> orderID)){
+                    cout << "Invalid order ID!\n";
+                    if(!cin.eof()){ cin.clear(); cin.ignore(10000, '\n'); }
+                    break;
+                }
 
-                Order* order = findOrderByID(orderID);
+                const Order* order = findOrderByID(orderID);
 
                 if (order == NULL)
                 {
@@ -328,7 +378,11 @@ int main()
                 int orderID;
 
                 cout << "\nEnter Order ID to search: ";
-                cin >> orderID;
+                if(!(cin >> orderID)){
+                    cout << "Invalid order ID!\n";
+                    if(!cin.eof()){ cin.clear(); cin.ignore(10000, '\n'); }
+                    break;
+                }
 
                 DeliveryRecord* record = searchHistory(orderID);
 
@@ -354,8 +408,12 @@ int main()
 
             case 14:
 {
-    int source = 2871;
-    int destination = 3209;
+    int source = findNodeIndex(nodes, totalNodes, 224568781LL);
+    int destination = findNodeIndex(nodes, totalNodes, 253164233LL);
+    if(source == -1 || destination == -1){
+        cout << "Road test nodes not found!" << endl;
+        break;
+    }
 
     cout << "\n========== ROAD BLOCKING TEST ==========\n";
 
@@ -372,6 +430,7 @@ int main()
         break;
     }
 
+    RoadBlockStack stack;
     bool alternativeFound = false;
 
     for (int i = 0; i < pathLength - 1; i++)
@@ -379,7 +438,8 @@ int main()
         int from = path[i];
         int to = path[i + 1];
 
-        graph.blockRoad(from, to);
+        if(!stack.closeRoad(graph, from, to))
+            continue;
 
         double newDistance = graph.dijkstra(
             source, destination, false, false
@@ -393,13 +453,13 @@ int main()
             cout << "\nAlternative route found:\n";
             graph.dijkstra(source, destination, false, true);
 
-            graph.unblockRoad(from, to);
+            stack.undoRoad(graph);
 
             alternativeFound = true;
             break;
         }
 
-        graph.unblockRoad(from, to);
+        stack.undoRoad(graph);
     }
 
     if (!alternativeFound)
@@ -436,6 +496,7 @@ int main()
     // 3. FREE DYNAMIC MEMORY
     // =====================================
 
+    clearVehicles();
     delete[] nodes;
 
     return 0;

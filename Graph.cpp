@@ -2,6 +2,10 @@
 #include "Graph.h"
 #include <fstream>
 #include <sstream>
+#include "CsvValues.h"
+#include <algorithm>
+#include <stdexcept>
+#include <cmath>
 using namespace std;
 
 
@@ -48,25 +52,41 @@ int loadNodes(RoadNode*& nodes)
     getline(input, line); // Skip header
 
     int index = 0;
+    int row = 1;
 
     while (getline(input, line) && index < count)
     {
+        row++;
         if (line.empty())
         continue;
 
-        stringstream ss(line);
+        try{
+            if(std::count(line.begin(), line.end(), ',') < 2)
+                throw invalid_argument("Missing fields");
+            stringstream ss(line);
 
-        string id, lat, lon;
+            string id, lat, lon;
 
-        getline(ss, id, ',');
-        getline(ss, lat, ',');
-        getline(ss, lon, ',');
+            getline(ss, id, ',');
+            getline(ss, lat, ',');
+            getline(ss, lon, ',');
 
-        nodes[index].id = stoll(id);
-        nodes[index].latitude = stod(lat);
-        nodes[index].longitude = stod(lon);
+            nodes[index].id = readID(id);
+            nodes[index].latitude = readNumber(lat);
+            nodes[index].longitude = readNumber(lon);
+            if(nodes[index].id <= 0)
+                throw invalid_argument("Invalid node ID");
+            for(int i = 0; i < index; i++)
+                if(nodes[i].id == nodes[index].id)
+                    throw invalid_argument("Duplicate node ID");
 
-        index++;
+            index++;
+        }catch(const exception&){
+            cout << "Invalid nodes.csv row " << row << endl;
+            delete[] nodes;
+            nodes = NULL;
+            return 0;
+        }
     }
 
     input.close();
@@ -90,14 +110,14 @@ int findNodeIndex(RoadNode* nodes, int totalNodes, long long id)
     return -1;
 }
 
-void loadRoads(Graph& graph, RoadNode* nodes, int totalNodes)
+bool loadRoads(Graph& graph, RoadNode* nodes, int totalNodes)
 {
     ifstream file("roads.csv");
 
     if (!file.is_open())
     {
         cout << "Error opening roads.csv!" << endl;
-        return;
+        return false;
     }
 
     string line;
@@ -105,46 +125,81 @@ void loadRoads(Graph& graph, RoadNode* nodes, int totalNodes)
     // Skip CSV header
     getline(file, line);
 
+    int roadCount = 0;
+    while(getline(file, line))
+        if(!line.empty()) roadCount++;
+    file.clear();
+    file.seekg(0);
+    getline(file, line);
+    long long* roadIDs = new long long[roadCount];
     int roadsLoaded = 0;
+    int row = 1;
 
     while (getline(file, line))
     {
+        row++;
         if (line.empty())
             continue;
 
-        stringstream ss(line);
+        try{
+            if(count(line.begin(), line.end(), ',') < 5)
+                throw invalid_argument("Missing fields");
+            stringstream ss(line);
 
-        string roadID, from, to, distance, travelTime, roadType;
+            string roadID, from, to, distance, travelTime, roadType;
 
-        getline(ss, roadID, ',');
-        getline(ss, from, ',');
-        getline(ss, to, ',');
-        getline(ss, distance, ',');
-        getline(ss, travelTime, ',');
-        getline(ss, roadType, ',');
+            getline(ss, roadID, ',');
+            getline(ss, from, ',');
+            getline(ss, to, ',');
+            getline(ss, distance, ',');
+            getline(ss, travelTime, ',');
+            getline(ss, roadType, ',');
 
-        // Convert CSV values into correct data types
-        long long fromID = stoll(from);
-        long long toID = stoll(to);
+            // Convert CSV values into correct data types
+            long long id = readID(roadID);
+            if(id <= 0)
+                throw invalid_argument("Invalid road ID");
+            for(int i = 0; i < roadsLoaded; i++)
+                if(roadIDs[i] == id)
+                    throw invalid_argument("Duplicate road ID");
+            long long fromID = readID(from);
+            long long toID = readID(to);
 
-        double dist = stod(distance);
-        double time = stod(travelTime);
+            double dist = readNumber(distance);
+            double time = readNumber(travelTime);
+            if(!isfinite(dist) || !isfinite(time) || dist <= 0 || time <= 0)
+                throw invalid_argument("Invalid road weights");
 
-        // Find array indexes
-        int u = findNodeIndex(nodes, totalNodes, fromID);
-        int v = findNodeIndex(nodes, totalNodes, toID);
+            // Find array indexes
+            int u = findNodeIndex(nodes, totalNodes, fromID);
+            int v = findNodeIndex(nodes, totalNodes, toID);
 
-        // Add road to graph
-        if (u != -1 && v != -1)
-        {
-            graph.addDirectedEdge(u, v, dist, time);
-            roadsLoaded++;
+            // Add road to graph
+            if (u != -1 && v != -1)
+            {
+                graph.addDirectedEdge(u, v, dist, time);
+                roadIDs[roadsLoaded++] = id;
+            }else{
+                cout << "Invalid road endpoint at roads.csv row " << row << endl;
+                delete[] roadIDs;
+                return false;
+            }
+        }catch(const exception&){
+            cout << "Invalid roads.csv row " << row << endl;
+            delete[] roadIDs;
+            return false;
         }
     }
 
     file.close();
 
+    delete[] roadIDs;
     cout << "\nTotal roads loaded: " << roadsLoaded << endl;
+    if(roadsLoaded == 0){
+        cout << "No usable roads found in roads.csv!" << endl;
+        return false;
+    }
+    return true;
 }
 
 

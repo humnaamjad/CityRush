@@ -63,7 +63,7 @@ for way in root.findall("way"):
     ways.append({
         "nodes": node_ids,
         "type": road_type,
-        "oneway": tags.get("oneway", "no"),
+        "oneway": tags.get("oneway", ""),
         "junction": tags.get("junction", "")
     })
 
@@ -189,7 +189,8 @@ for way in ways:
         # Roundabouts are normally one-way unless tagged otherwise
         is_oneway = (
             oneway in ["yes", "1", "true"]
-            or (way["junction"] == "roundabout" and oneway != "no")
+            or (way["junction"] == "roundabout" and oneway not in ["no", "0", "false"])
+            or (road_type == "motorway" and oneway not in ["no", "0", "false"])
         )
 
         reverse_only = oneway == "-1"

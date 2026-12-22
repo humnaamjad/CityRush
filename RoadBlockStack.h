@@ -1,6 +1,8 @@
 #ifndef ROADBLOCKSTACK_H
 #define ROADBLOCKSTACK_H
 
+#include "Graph.h"
+
 struct BlockedRoad{  //starting and ending graph node indexes (retrieved from OSM ID)
     int from; 
     int to;   
@@ -10,6 +12,7 @@ class RoadBlockStack{ //Adds and pops the blocked roads from the stack
     BlockedRoad* roads; //pointer to dynamic array of blocked roads
     int top;
     int capacity; //maximum number of blocked roads that can be stored in the stack
+    Graph* owner = NULL;
 
 public:
     // Constructor
@@ -20,6 +23,7 @@ public:
         roads = new BlockedRoad[capacity];
     }
 
+private:
     // Push
     void push(int from, int to)
     {
@@ -57,6 +61,7 @@ public:
         return true;
     }
 
+public:
     // Peek
     bool peek(int& from, int& to)
     {
@@ -66,6 +71,25 @@ public:
         from = roads[top].from;
         to = roads[top].to;
 
+        return true;
+    }
+
+    bool closeRoad(Graph& graph, int from, int to)
+    {
+        if((owner != NULL && owner != &graph) || !graph.blockRoad(from, to))
+            return false;
+        owner = &graph;
+        push(from, to);
+        return true;
+    }
+
+    bool undoRoad(Graph& graph)
+    {
+        int from, to;
+        if(owner != &graph || !peek(from, to) || !graph.unblockRoad(from, to))
+            return false;
+        pop(from, to);
+        if(isEmpty()) owner = NULL;
         return true;
     }
 

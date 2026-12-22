@@ -10,7 +10,7 @@ int main()
 
     order.orderID = 101;
     order.priority = 2;
-    order.status = "Pending";
+    order.status = WAITING;
 
     if (assignPlaceToOrder(order, 1))
     {

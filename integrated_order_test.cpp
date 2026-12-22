@@ -1,6 +1,7 @@
 #include "Customer.h"
 #include "Place.h"
 #include <iostream>
+#include <cassert>
 using namespace std;
 
 int main()
@@ -41,9 +42,12 @@ int main()
     cout << "Status: " << order.status << endl;
 
     // Insert into all three data structures
+    assert(insertHashTable(order));
+    assert(!insertHashTable(order));
     enqueue(order);
-    insertMaxHeap(order);
-    insertHashTable(order);
+    processQueueToHeap();
+    Order top;
+    assert(peekMax(top) && top.orderID == order.orderID);
 
     cout << "\nOrder added to Queue, Max Heap and Hash Table!" << endl;
 

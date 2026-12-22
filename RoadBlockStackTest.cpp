@@ -1,15 +1,15 @@
 #include "Graph.h"
 #include "RoadBlockStack.h"
 #include <iostream>
+#include <cassert>
 using namespace std;
 
 
 // Block road and push it into Stack
 void blockRoadWithStack(Graph& graph, RoadBlockStack& stack, int from, int to)
 {
-    if (graph.blockRoad(from, to))
+    if (stack.closeRoad(graph, from, to))
     {
-        stack.push(from, to);
 
         cout << "Road " << from << " -> " << to
              << " blocked successfully!\n";
@@ -32,9 +32,8 @@ void undoLastRoadClosure(Graph& graph, RoadBlockStack& stack)
         return;
     }
 
-    if (graph.unblockRoad(from, to))
+    if (stack.undoRoad(graph))
     {
-        stack.pop(from, to);
 
         cout << "Road " << from << " -> " << to<< " reopened successfully!\n";
     }
@@ -52,6 +51,8 @@ int main()
 
     // Add roads
     graph.addDirectedEdge(0, 1, 2, 4);
+    graph.addDirectedEdge(0, 1, 3, 5);
+    graph.addDirectedEdge(1, 0, 2, 4);
     graph.addDirectedEdge(1, 2, 3, 5);
     graph.addDirectedEdge(2, 3, 4, 6);
     graph.addDirectedEdge(0, 3, 15, 20);
@@ -64,6 +65,9 @@ int main()
 
     blockRoadWithStack(graph, stack, 0, 1);
     blockRoadWithStack(graph, stack, 1, 2);
+    assert(!stack.closeRoad(graph, 0, 1));
+    assert(graph.getRoadDistance(0, 1) < 0);
+    assert(graph.getRoadDistance(1, 0) == 2);
 
 
     cout << "\n========== ROUTE AFTER BLOCKING ==========\n";
@@ -73,17 +77,20 @@ int main()
     cout << "\n========== UNDO FIRST TIME ==========\n";
 
     undoLastRoadClosure(graph, stack);
+    assert(graph.getRoadDistance(0, 1) < 0);
     graph.dijkstra(0, 3, false);
 
 
     cout << "\n========== UNDO SECOND TIME ==========\n";
 
     undoLastRoadClosure(graph, stack);
+    assert(graph.getRoadDistance(0, 1) == 2);
     graph.dijkstra(0, 3, false);
 
 
     cout << "\n========== CHECK STACK ==========\n";
 
+    assert(graph.getRoadDistance(0, 1) == 2);
     if (stack.isEmpty())
         cout << "Stack is empty!\n";
     else

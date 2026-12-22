@@ -10,21 +10,25 @@ enum OrderStatus{WAITING,ASSIGNED,PICKED_UP,COMPLETED};
 
 // Order Structure
 struct Order{
-    int orderID;
+    int orderID = -1;
 
-    long long pickupLocation;
-    long long dropoffLocation;
+    long long pickupLocation = -1;
+    long long dropoffLocation = -1;
 
     int pickupPlaceID = -1;
     int customerID = -1;
     int assignedVehicleID = -1;
 
-    int priority;
+    int priority = 0;
     int deadline = 0;
     int weight = 1;
 
     OrderStatus status = WAITING;
 };
+
+const int ORDER_CAPACITY = 211;
+const int ORDER_QUEUE_CAPACITY = 100;
+const int ORDER_HEAP_CAPACITY = 100;
 
 // Circular Queue
 void enqueue(Order order);
@@ -45,16 +49,12 @@ bool isHeapEmpty();
 void processQueueToHeap();
 
 // Hash Table
-void insertHashTable(Order order);
+bool insertHashTable(Order order);
 void searchHashTable(int orderID);
 void deleteHashTable(int orderID);
 void displayHashTable();
 
 // Integration
-Order* findOrderByID(int orderID);
-void updateOrderCopies(Order order);
-bool updateOrderStatus(int orderID, OrderStatus newStatus);
-
-bool assignVehicleToOrder(int orderID, int vehicleID);
+const Order* findOrderByID(int orderID);
 
 #endif
