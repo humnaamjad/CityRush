@@ -1,0 +1,22 @@
+warning: in the working copy of 'validate_dataset.py', LF will be replaced by CRLF the next time Git touches it
+ Customer.cpp              |   76 [32m+[m[31m-[m
+ Customer.h                |    3 [32m+[m
+ Graph.cpp                 |  125 [32m+[m[31m-[m
+ Graph.h                   |   56 [32m+[m[31m-[m
+ MinHeap.h                 |   23 [32m+[m[31m-[m
+ Order.h                   |    2 [32m+[m[31m-[m
+ Place.cpp                 |   82 [32m+[m[31m-[m
+ Place.h                   |    3 [32m+[m
+ RoadBlockStack.h          |   19 [32m+[m
+ RoadBlockStackTest.cpp    |   15 [32m+[m[31m-[m
+ Vehicle.h                 |    5 [32m+[m[31m-[m
+ Vehicle_Management.cpp    |  113 [32m+[m[31m-[m
+ convert_osm.py            |    5 [32m+[m[31m-[m
+ customer_order_test.cpp   |    2 [32m+[m[31m-[m
+ integrated_order_test.cpp |    8 [32m+[m[31m-[m
+ main.cpp                  |  105 [32m+[m[31m-[m
+ order_management.cpp      |   78 [32m+[m[31m-[m
+ place_order_test.cpp      |    2 [32m+[m[31m-[m
+ roads.csv                 | 7332 [32m++++++++++++++++++++++[m[31m-----------------------[m
+ validate_dataset.py       |  177 [32m+[m[31m-[m
+ 20 files changed, 4290 insertions(+), 3941 deletions(-)

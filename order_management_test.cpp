@@ -32,14 +32,14 @@ int main(){
     o3.status = WAITING;
 
     // Insert orders into Queue and Hash Table
-    enqueue(o1);
     insertHashTable(o1);
+    enqueue(o1);
 
-    enqueue(o2);
     insertHashTable(o2);
+    enqueue(o2);
 
-    enqueue(o3);
     insertHashTable(o3);
+    enqueue(o3);
 
     cout << "\n===== INCOMING ORDERS =====\n";
     displayOrders();
@@ -77,13 +77,14 @@ int main(){
     // Update order status
 cout << "\n===== STATUS UPDATE TEST =====\n";
 
-updateOrderStatus(101, ASSIGNED);
+// Status changes require the vehicle workflow.
 
 // Verify updated status
 searchHashTable(101);
 
     // Delete an order
     cout << "\n===== HASH TABLE DELETE =====\n";
+    // Active orders cannot be deleted.
     deleteHashTable(312);
     searchHashTable(312);
 

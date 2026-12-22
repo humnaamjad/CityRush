@@ -11,7 +11,7 @@ int main()
     order.orderID = 101;
     order.pickupLocation = 245425896;
     order.priority = 2;
-    order.status = "Pending";
+    order.status = WAITING;
 
     // Assign Ali to the order
     if (assignCustomerToOrder(order, 1001))

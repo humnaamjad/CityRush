@@ -3,6 +3,8 @@
 
 #include <string>
 #include "Order.h"
+
+struct RoadNode;
 using namespace std;
 
 struct Customer{
@@ -15,6 +17,7 @@ struct Customer{
 
 // Customer Management
 bool loadCustomers();
+bool validateCustomerNodes(RoadNode* nodes, int totalNodes);
 void displayCustomers();
 Customer* findCustomerByID(int customerID);
 

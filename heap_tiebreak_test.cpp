@@ -21,6 +21,9 @@ int main(){
     o3.deadline = 30;
 
     // Insert into Max Heap
+    insertHashTable(o1);
+    insertHashTable(o2);
+    insertHashTable(o3);
     insertMaxHeap(o1);
     insertMaxHeap(o2);
     insertMaxHeap(o3);

@@ -11,8 +11,17 @@ struct HeapNode{
 };
 
 struct MinHeap{
-    HeapNode arr[10000];
+    HeapNode* arr;
     int size = 0;
+    int capacity = 10000;
+
+    MinHeap(){
+        arr = new HeapNode[capacity];
+    }
+
+    ~MinHeap(){
+        delete[] arr;
+    }
 
     bool isEmpty()
     {
@@ -21,10 +30,14 @@ struct MinHeap{
 
     void insert(int vertex, double distance)
     {
-        if (size == 10000)
-        {
-            cout << "Heap is full!" << endl;
-            return;
+        if(size == capacity){
+            int newCapacity = capacity * 2;
+            HeapNode* newArr = new HeapNode[newCapacity];
+            for(int i = 0; i < size; i++)
+                newArr[i] = arr[i];
+            delete[] arr;
+            arr = newArr;
+            capacity = newCapacity;
         }
 
         int i = size;

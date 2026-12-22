@@ -1,5 +1,4 @@
 place_id,place_name,latitude,longitude,node_id,place_type,nearest_distance_km
-1,The Dome,33.7383666,73.0570403,5365858186,restaurant,0.1063
 2,The Hot Spot,33.7259475,73.0576782,247043631,cafe,0.0288
 3,The Gelato Affair,33.7259527,73.0578027,247043631,cafe,0.0399
 4,گلوریا جینز,33.7260597,73.05794,247043631,cafe,0.0559
